@@ -1773,11 +1773,29 @@ body{font-family:"IBM Plex Sans",sans-serif}
 <main id="main-content" tabindex="-1">
 <section class="hero hero-editorial">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-depth" aria-hidden="true">
-    <div class="hero-depth-stack">
-      <span></span>
-      <span></span>
-      <span></span>
+  <div class="hero-depth hero-rook" aria-hidden="true">
+    <div class="hero-rook-float">
+      <svg class="hero-rook-svg" viewBox="0 0 220 322" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <defs>
+          <linearGradient id="rook-body" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#9fb4f5" stop-opacity=".10"/>
+            <stop offset=".38" stop-color="#ffffff" stop-opacity=".30"/>
+            <stop offset=".62" stop-color="#c9d5fb" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#5f78c8" stop-opacity=".05"/>
+          </linearGradient>
+          <linearGradient id="rook-edge" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#b6c7fd" stop-opacity=".12"/>
+          </linearGradient>
+          <radialGradient id="rook-glow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ff8c00" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#ff8c00" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="110" cy="298.0" rx="120" ry="18" fill="url(#rook-glow)"/>
+        <path d="M17.0,292.0 L203.0,292.0 L203.0,274.0 L197.0,266.5 L176.0,253.0 L170.0,244.0 L192.5,229.0 L185.0,214.0 L161.0,205.0 L153.5,196.0 L155.0,151.0 L152.0,109.0 L159.5,98.5 L153.5,89.5 L162.5,79.0 L179.0,64.0 L185.0,55.0 L185.0,49.0 L185.0,13.0 L156.5,13.0 L156.5,31.0 L138.5,31.0 L138.5,13.0 L81.5,13.0 L81.5,31.0 L63.5,31.0 L63.5,13.0 L35.0,13.0 L35.0,49.0 L35.0,55.0 L41.0,64.0 L57.5,79.0 L66.5,89.5 L60.5,98.5 L68.0,109.0 L65.0,151.0 L66.5,196.0 L59.0,205.0 L35.0,214.0 L27.5,229.0 L50.0,244.0 L44.0,253.0 L23.0,266.5 L17.0,274.0 L17.0,292.0 Z" fill="url(#rook-body)" stroke="url(#rook-edge)" stroke-width="1.1" stroke-linejoin="round"/>
+        <g fill="none" stroke="#dfe6fd" stroke-opacity=".14" stroke-width=".8"><ellipse cx="110" cy="274.0" rx="93.0" ry="14.9"/><ellipse cx="110" cy="229.0" rx="82.5" ry="13.2"/><ellipse cx="110" cy="205.0" rx="51.0" ry="8.2"/><ellipse cx="110" cy="98.5" rx="49.5" ry="7.9"/><ellipse cx="110" cy="64.0" rx="69.0" ry="11.0"/><ellipse cx="110" cy="49.0" rx="75.0" ry="12.0"/></g>
+      </svg>
     </div>
   </div>
   <div class="wrap">
@@ -2134,48 +2152,33 @@ body{font-family:"IBM Plex Sans",sans-serif}
   </div>
 </section>
 
-<!-- ═══════════ QUIÉNES SOMOS ═══════════ -->
-<section id="quienes" class="who">
+<!-- ═══════════ LA FIRMA: QUIÉNES SOMOS, QUÉ DECIDES Y CÓMO TRABAJAMOS ═══════════ -->
+<section id="quienes" class="firm">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Nuestra firma</span>
-        <h2 class="display">Conoce a quienes cuidan tus números.</h2>
+    <div class="firm-head">
+      <span class="eyebrow">Nuestra firma</span>
+      <h2 class="display">Contadores especializados en negocios digitales.</h2>
+      <p class="lede">Somos una firma mexicana de contadores públicos. Integramos conciliación, cumplimiento fiscal e información financiera para que sepas qué pasa en tu operación y puedas decidir con números.</p>
+    </div>
+    <div class="firm-grid">
+      <div class="firm-card"><span class="firm-anchor" id="propuesta"></span>
+        <p class="firm-k">Lo que haces con tus reportes</p>
+        <ul>
+          <li><b>Preparar pagos.</b> Proyectas los impuestos y apartas recursos antes de su vencimiento.</li>
+          <li><b>Evaluar una reinversión.</b> Ves la utilidad después de gastos e impuestos y decides cuánto reinvertir.</li>
+          <li><b>Detectar diferencias.</b> Comparas ventas, comisiones y depósitos de tus plataformas.</li>
+        </ul>
+        <p class="firm-note-small">Los reportes y las revisiones se acuerdan según el servicio que contrates.</p>
       </div>
-      <p class="lede">Nuestro equipo reúne experiencia en contabilidad, fiscalidad y análisis financiero de negocios digitales.</p>
-    </div>
-
-    <div class="firm-note">
-      <p>Somos una firma mexicana de contadores públicos especializada en negocios digitales y ecommerce. Integramos conciliación, cumplimiento fiscal e información financiera para que puedas seguir lo que ocurre en tu operación.</p>
-      <a class="editorial-link" href="#equipo">Conoce al equipo <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ PROPUESTA DE VALOR ═══════════ -->
-<section id="propuesta">
-  <div class="wrap">
-    <div class="section-head">
-      <div><span class="eyebrow">Decisiones</span><h2 class="display">Qué puedes hacer con tus reportes.</h2></div>
-      <p class="lede">Los reportes y las revisiones se acuerdan según el servicio que contrates.</p>
-    </div>
-    <div class="puv-grid">
-      <article class="puv"><h3>Preparar pagos</h3><p>Proyecta los impuestos y aparta recursos antes de su vencimiento.</p></article>
-      <article class="puv"><h3>Evaluar una reinversión</h3><p>Revisa la utilidad después de gastos e impuestos para decidir cuánto reinvertir.</p></article>
-      <article class="puv"><h3>Detectar diferencias</h3><p>Compara ventas, comisiones y depósitos de tus plataformas para conciliar lo que cobraste.</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="por-que">
-  <div class="wrap">
-    <div class="section-head">
-      <div><span class="eyebrow">Forma de trabajo</span><h2 class="display">Cómo nos coordinamos contigo.</h2></div>
-    </div>
-    <div class="why-grid">
-      <div class="why"><h3>Trato directo</h3><p>Los fundadores participan en la orientación y en la definición del alcance.</p></div>
-      <div class="why"><h3>Responsabilidades claras</h3><p>La propuesta define qué información comparte tu equipo, quién la revisa y los plazos acordados.</p></div>
-      <div class="why"><h3>Seguimiento acordado</h3><p>En el acompañamiento mensual se revisan pendientes y decisiones según el alcance contratado.</p></div>
+      <div class="firm-card firm-card--dark"><span class="firm-anchor" id="por-que"></span>
+        <p class="firm-k">Cómo trabajamos contigo</p>
+        <ul>
+          <li><b>Trato directo.</b> Los fundadores participan en la orientación y en la definición del alcance.</li>
+          <li><b>Responsabilidades claras.</b> La propuesta define qué información compartes, quién la revisa y los plazos.</li>
+          <li><b>Seguimiento acordado.</b> En el acompañamiento mensual revisamos pendientes y decisiones según el alcance.</li>
+        </ul>
+        <a class="firm-link" href="#equipo">Conoce al equipo <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </div>
 </section>

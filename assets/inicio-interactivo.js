@@ -79,7 +79,7 @@
   }
 
   const hero = document.querySelector('.hero-editorial');
-  const depth = hero?.querySelector('.hero-depth-stack');
+  const depth = hero?.querySelector('.hero-depth-stack, .hero-rook-float');
   if (depth && typeof matchMedia === 'function') {
     const tracking = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 920px) and (prefers-reduced-motion: no-preference)');
     let frame = 0;
