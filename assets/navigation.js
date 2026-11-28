@@ -58,3 +58,23 @@
     });
   });
 })();
+
+// Barra de progreso de lectura en artículos del blog
+(function () {
+  var article = document.querySelector('.article-body');
+  if (!article) return;
+  var bar = document.createElement('div');
+  bar.className = 'ux-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var r = article.getBoundingClientRect();
+    var total = r.height - window.innerHeight * 0.6;
+    var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+    bar.style.transform = 'scaleX(' + p + ')';
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
