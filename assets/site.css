@@ -2069,3 +2069,12 @@
 }
 .ux-figure .ux-fig-title { font-size: 11px !important; margin-bottom: 18px !important; }
 .ux-figure figcaption { font-size: 13.5px !important; }
+
+/* FAQ de inicio: segundo grupo plegado */
+.faq-more { margin-top: 18px; }
+.faq-more > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: 600 15px "IBM Plex Sans", sans-serif; color: var(--blue-ink); transition: border-color .2s, box-shadow .2s; }
+.faq-more > summary::-webkit-details-marker { display: none; }
+.faq-more > summary::after { content: "+"; font: 600 16px "IBM Plex Mono", monospace; color: var(--orange-ink); }
+.faq-more[open] > summary { margin-bottom: 8px; }
+.faq-more[open] > summary::after { content: "–"; }
+.faq-more > summary:hover { border-color: var(--blue); box-shadow: 0 8px 18px -12px rgba(27,38,84,.35); }

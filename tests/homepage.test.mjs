@@ -141,7 +141,7 @@ test('booking separates click, start and submit without forwarding response iden
   window.emit('message', { data: { type: 'form-submit', formId: 'ykt2ayIi' } });
   options.onStarted({ formId: 'unrelated' });
   options.onSubmit({ formId: 'unrelated' });
-  assert.deepEqual(hits, [['click_agendar_llamada', 'engagement']]);
+  assert.deepEqual(hits, [['click_agendar_llamada', 'engagement', 'contenido']]);
   const response = { formId: 'ykt2ayIi', responseId: 'private-response' };
   options.onStarted(response);
   options.onStarted(response);
