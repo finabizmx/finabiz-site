@@ -135,3 +135,33 @@
   toggle.dataset.state = 'con';
   select('con');
 })();
+
+// Método: la línea de progreso y la etapa activa avanzan mientras la sección está a la vista
+(() => {
+  const list = document.querySelector('.method-premium .method-stages');
+  if (!list) return;
+  const stages = Array.from(list.children);
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0, timer = 0, hovering = false;
+  function activate(i) {
+    index = i;
+    stages.forEach((stage, n) => stage.classList.toggle('is-active', n === i));
+    list.style.setProperty('--method-progress', String(stages.length > 1 ? i / (stages.length - 1) : 1));
+  }
+  function start() {
+    if (reduce || timer) return;
+    timer = setInterval(() => { if (!hovering) activate((index + 1) % stages.length); }, 3200);
+  }
+  function stop() { clearInterval(timer); timer = 0; }
+  stages.forEach((stage, n) => {
+    stage.addEventListener('mouseenter', () => { hovering = true; activate(n); });
+    stage.addEventListener('mouseleave', () => { hovering = false; });
+    stage.addEventListener('focusin', () => activate(n));
+    stage.addEventListener('click', () => activate(n));
+  });
+  activate(0);
+  if (reduce) { activate(stages.length - 1); return; }
+  if (typeof IntersectionObserver === 'function') {
+    new IntersectionObserver(entries => { entries[0].isIntersecting ? start() : stop(); }, { threshold: 0.35 }).observe(list);
+  } else start();
+})();

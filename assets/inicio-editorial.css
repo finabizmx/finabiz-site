@@ -1275,3 +1275,64 @@
 @media (max-width: 820px) { .firm-grid { grid-template-columns: 1fr; } }
 .firm-card { position: relative; }
 .firm-anchor { position: absolute; top: -96px; left: 0; width: 1px; height: 1px; padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; }
+
+/* ═══════════ NUESTRO MÉTODO: sección protagonista ═══════════ */
+.method-premium { position: relative; overflow: hidden; color: #fff; padding-block: clamp(88px, 11vw, 150px) !important;
+  background: radial-gradient(ellipse 60% 55% at 50% 0%, #2f4598 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 90% 100%, rgba(255,140,0,.10), transparent 70%), linear-gradient(180deg, #16214d, #0f1838); }
+.method-premium .method-head { max-width: 820px; margin: 0 auto clamp(48px, 6vw, 76px); text-align: center; }
+.method-premium .eyebrow { color: var(--orange); }
+.method-premium .method-head h2.display { margin: 14px 0 20px; color: #fff; font-size: clamp(40px, 6.4vw, 84px); line-height: .98; letter-spacing: -.045em; }
+.method-premium .method-head h2 sup { font-size: .32em; vertical-align: super; letter-spacing: 0; }
+.method-premium .method-head .lede { margin: 0 auto; max-width: 62ch; color: #c9d4f5; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.6; }
+
+.method-premium .method-stages { position: relative; gap: 18px; counter-reset: none; }
+.method-premium .method-stages::before { content: ""; position: absolute; left: 3%; right: 3%; top: 34px; height: 2px; background: rgba(182,199,253,.22); border-radius: 2px; }
+.method-premium .method-stages::after { content: ""; position: absolute; left: 3%; top: 34px; height: 2px; width: calc(94% * var(--method-progress, 0)); background: linear-gradient(90deg, var(--orange), #ffc07a); border-radius: 2px; transition: width .6s cubic-bezier(.3,.7,.2,1); }
+.method-premium .method-stages > li { z-index: 1; gap: 14px; padding: 0 0 4px; border: 0; }
+.method-premium .method-stages > li::before { display: none !important; }
+.method-premium .method-step { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #16214d; border: 2px solid rgba(182,199,253,.35); color: #dfe6fd; font: 600 18px "IBM Plex Mono", monospace; transition: background .35s, border-color .35s, color .35s, box-shadow .35s; }
+.method-premium .method-stages > li > h3 { color: #fff; font-size: clamp(26px, 2.8vw, 36px); margin-top: 10px; }
+.method-premium .method-stages > li > p:not(.method-time) { color: #b9c6ee; max-width: 36ch; }
+.method-premium .method-stages > li { padding: 0 clamp(4px, 1vw, 12px) 26px; border-radius: 24px; transition: background .4s, transform .4s; }
+.method-premium .method-stages > li.is-active { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); }
+.method-premium .method-stages > li.is-active .method-step { background: var(--orange); border-color: var(--orange); color: #1B2654; box-shadow: 0 0 0 8px rgba(255,140,0,.16); }
+.method-gets { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.method-gets li { padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(182,199,253,.28); background: rgba(255,255,255,.05); color: #eef2ff; font: 500 13px "IBM Plex Sans", sans-serif; }
+.method-premium .method-stages > li.is-active .method-gets li { border-color: rgba(255,140,0,.45); }
+.method-premium .method-stages .method-time { color: #ffc07a; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; }
+
+.method-premium .method-followup { margin-top: clamp(40px, 5vw, 64px); border-radius: 24px; border: 1px solid rgba(182,199,253,.22); background: rgba(255,255,255,.06); backdrop-filter: blur(6px); }
+.method-premium .method-followup h3 { color: #fff; }
+.method-premium .method-followup p { color: #c9d4f5; }
+.method-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.method-premium .method-followup .editorial-link, .method-premium .method-followup a.editorial-link { color: #fff; }
+.method-premium .method-actions .btn-primary { background: var(--orange); color: var(--ink); border-radius: 10px; min-height: 52px; padding: 13px 20px; }
+.method-premium .method-actions .btn-primary:hover { background: #ffb05e; }
+.method-premium .method-fit h3 { color: #fff; }
+.method-premium .method-fit ul { color: #c9d4f5; }
+.method-premium .method-fit li::marker { color: var(--orange); }
+@media (max-width: 860px) {
+  .method-premium .method-stages { grid-template-columns: 1fr; gap: 10px; padding-left: 0; }
+  .method-premium .method-stages::before { left: 33px; right: auto; top: 34px; bottom: 60px; width: 2px; height: auto; }
+  .method-premium .method-stages::after { left: 33px; top: 34px; width: 2px; height: calc((100% - 94px) * var(--method-progress, 0)); transition: height .6s cubic-bezier(.3,.7,.2,1); }
+  .method-premium .method-stages > li { padding-left: 88px; position: relative; min-height: 68px; }
+  .method-premium .method-step { position: absolute; left: 0; top: 0; }
+  .method-premium .method-stages > li > h3 { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .method-premium .method-stages::after, .method-premium .method-step, .method-premium .method-stages > li { transition: none; } }
+
+/* Ejemplos de entregables: tono claro para ceder protagonismo al método */
+#ejemplos.examples-editorial { background: var(--editorial-paper, #f5f6fa); color: var(--ink); }
+#ejemplos .editorial-section-head { border-color: var(--line); }
+#ejemplos .editorial-section-head h2 { color: var(--blue-ink); font-size: clamp(30px, 3.8vw, 46px); }
+#ejemplos .editorial-section-head .eyebrow { color: var(--orange-ink); }
+#ejemplos .editorial-section-head .lede { color: var(--muted); }
+#ejemplos .sample-tab { border-color: var(--line); background: #fff; color: var(--blue-ink); }
+#ejemplos .sample-tab:hover { background: var(--blue-50); }
+#ejemplos .sample-tab[aria-pressed="true"] { border-color: var(--blue-ink); background: var(--blue-ink); color: #fff; box-shadow: inset 3px 0 0 var(--orange); }
+#ejemplos .sample-tab .sample-tab-question { color: var(--muted); }
+#ejemplos .sample-tab[aria-pressed="true"] .sample-tab-question { color: #c9d4f5; }
+#ejemplos .sample-tab:focus-visible, #ejemplos .samples-cta a:focus-visible { outline-color: var(--blue-ink); }
+#ejemplos .sample-card { box-shadow: 0 24px 48px -32px rgba(27,38,84,.35); border: 1px solid var(--line); }
+#ejemplos .samples-cta .editorial-link { color: var(--blue-ink); }
+#ejemplos .pdf-detail { color: var(--muted); }
