@@ -107,3 +107,31 @@
     tracking.addEventListener?.('change', resetDepth);
   }
 })();
+
+// Comparador "Sin estructura / Con Finabiz"
+(() => {
+  const toggle = document.querySelector('.shift-toggle');
+  const panel = document.getElementById('shift-panel');
+  if (!toggle || !panel) return;
+  const tabs = Array.from(toggle.querySelectorAll('[data-shift]'));
+  function select(state, focus) {
+    toggle.dataset.state = state;
+    panel.dataset.state = state;
+    tabs.forEach(tab => {
+      const on = tab.dataset.shift === state;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (on) { panel.setAttribute('aria-labelledby', tab.id); if (focus) tab.focus(); }
+    });
+  }
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => select(tab.dataset.shift));
+    tab.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      select(tab.dataset.shift === 'sin' ? 'con' : 'sin', true);
+    });
+  });
+  toggle.dataset.state = 'con';
+  select('con');
+})();
