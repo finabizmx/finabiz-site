@@ -72,7 +72,7 @@ test('the approved homepage retains its primary landmark and direct reservation 
   assert.match(html, /href="#main-content" class="skip-link"/);
   assert.match(html, /<main id="main-content" tabindex="-1">/);
   assert.match(html, /La estructura fiscal y financiera<br\/>\s*<span[^>]+>que impulsa tu negocio\./);
-  assert.equal((html.match(/href="https:\/\/form\.typeform\.com\/to\/ykt2ayIi"[^>]*js-tf-cta/g) || []).length, 7);
+  assert.equal((html.match(/href="https:\/\/form\.typeform\.com\/to\/ykt2ayIi"[^>]*js-tf-cta/g) || []).length, 8);
   assert.match(html, /<dialog[^>]+aria-label="Formulario previo a tu llamada de orientación"/);
   assert.match(html, /<a href="https:\/\/form\.typeform\.com\/to\/ykt2ayIi"[^>]*>Abrir formulario directamente/);
   scripts.forEach(source => new Script(source));
