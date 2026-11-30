@@ -38,10 +38,12 @@ function setup(typeform, supportsDialog = true, { conversion = false, path = '/'
     close() { this.open = false; },
   });
   const closeButton = eventTarget();
+  const focus = [];
   const link = eventTarget({
     href: 'https://form.typeform.com/to/ykt2ayIi',
     className: 'js-tf-cta',
     closest: () => null,
+    focus: options => focus.push(options),
   });
   const host = { replaceChildren() {} };
   const status = { hidden: true };
@@ -67,9 +69,29 @@ function setup(typeform, supportsDialog = true, { conversion = false, path = '/'
   };
   const location = new URL(path + '?utm_source=qa', 'https://finabiz.mx');
   const fetch = async (url, request) => { conversions.push([url, JSON.parse(request.body)]); };
-  runInNewContext(booking, { window, document, history, location, URL, URLSearchParams, fetch, setTimeout: () => 1, clearTimeout() {} });
-  return { overlay, closeButton, link, status, history, window, body, hits, requests, conversions };
+  runInNewContext(booking, {
+    window, document, history, location, URL, URLSearchParams, fetch,
+    setTimeout: () => 1, clearTimeout() {}, requestAnimationFrame: fn => fn(),
+  });
+  return { overlay, closeButton, link, status, history, window, body, hits, requests, conversions, focus };
 }
+
+test('form dismissal restores focus to the trigger after navigation history settles', () => {
+  const { link, overlay, history, window, focus } = setup({ createWidget() {} });
+  link.emit('click');
+  assert.equal(overlay.open, true);
+  overlay.emit('cancel');
+  assert.equal(overlay.open, false);
+  assert.equal(focus.length, 0);
+  window.emit('popstate');
+  assert.equal(focus.length, 1);
+  assert.equal(focus[0].preventScroll, true);
+
+  link.emit('click');
+  history.state = null; // Behavior if the browser prevented creating a history entry.
+  overlay.emit('cancel');
+  assert.equal(focus.length, 2);
+});
 
 test('the approved homepage retains its primary landmark and direct reservation links', () => {
   assert.match(html, /href="#main-content" class="skip-link"/);

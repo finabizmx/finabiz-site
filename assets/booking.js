@@ -26,6 +26,7 @@
   const started = new Set();
   const submitted = new Set();
   let restoreOverflow = '';
+  let openingLink;
   let readyTimer;
 
   function loadSdk() {
@@ -141,6 +142,7 @@
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (typeof overlay?.showModal !== 'function' || !host || !status || !closeButton) return;
 
+      openingLink = link;
       restoreOverflow = document.body.style.overflow;
       overlay.showModal();
       document.body.classList.add('tf-open');
@@ -180,6 +182,16 @@
   function dismiss() {
     close();
     if (history.state?.tfOverlay) history.back();
+    else restoreFocus();
+  }
+
+  function restoreFocus() {
+    const link = openingLink;
+    openingLink = undefined;
+    if (!link) return;
+    requestAnimationFrame(() => {
+      if (!overlay.open) link.focus({ preventScroll: true });
+    });
   }
 
   closeButton.addEventListener('click', dismiss);
@@ -190,5 +202,8 @@
     event.preventDefault();
     dismiss();
   });
-  window.addEventListener('popstate', close);
+  window.addEventListener('popstate', () => {
+    close();
+    restoreFocus();
+  });
 })();
