@@ -34,10 +34,16 @@ test('includes zero-rated receipts in the literal scenario and excludes exempt r
 });
 
 test('limits the option by regime and prior-month imported value', () => {
-  assert.equal(compare({ regime: 'otro' }).option, null);
-  assert.equal(compare({ regime: 'sin-confirmar' }).option, null);
+  for (const regime of ['otro', 'sin-confirmar']) {
+    const habitual = compare({ regime, domesticCredit: 2_000, withheld: 4_000 });
+    assert.equal(habitual.option, null);
+    assert.equal(habitual.generalNet, 1_400_000);
+    assert.equal(habitual.generalDue, 1_000_000);
+  }
   assert.ok(compare({ priorImports: 5_000_000 }).option);
-  assert.equal(compare({ priorImports: 5_000_000.01 }).option, null);
+  const aboveLimit = compare({ priorImports: 5_000_000.01 });
+  assert.equal(aboveLimit.option, null);
+  assert.equal(aboveLimit.generalNet, 1_600_000);
   assert.ok(compare({ regime: 'moral', priorImports: 50_000_000 }).option);
   assert.equal(compare({ regime: 'moral', priorImports: 50_000_000.01 }).option, null);
   assert.equal(compare({ specialOperations: true }).generalDue, null);

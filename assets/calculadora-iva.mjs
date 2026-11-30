@@ -27,9 +27,10 @@ export function compareIva({
 
   const credits = asCents(domesticCredit) + asCents(importCredit);
   const importTax = asCents(importPaid);
-  const general = transferred - credits - retention;
+  const generalNet = transferred - credits;
+  const general = generalNet - retention;
   const result = {
-    transferred, retention, credits, importTax,
+    transferred, retention, credits, importTax, generalNet,
     generalDue: Math.max(0, general),
     generalBalance: Math.max(0, -general),
     option: null,
@@ -37,7 +38,7 @@ export function compareIva({
   };
 
   if (specialOperations) {
-    return { ...result, generalDue: null, generalBalance: null, reason: 'Las operaciones con estímulos, tasas distintas de 16% o 0%, o IVA definitivo de plataformas requieren un cálculo separado.' };
+    return { ...result, generalDue: null, generalBalance: null, generalNet: null, reason: 'Las operaciones con estímulos, tasas distintas de 16% o 0%, o IVA definitivo de plataformas requieren un cálculo separado.' };
   }
 
   const limit = importLimits[regime];
@@ -54,12 +55,10 @@ export function compareIva({
   const excessWithholding = Math.max(0, retention - optionTax);
   // Costo real de IVA del mes, incluido lo que te retienen. En la mecánica general un
   // resultado negativo es saldo a favor; con la opción, el excedente retenido no se recupera.
-  const generalNet = transferred - credits;
   const optionNet = Math.max(optionTax, retention);
 
   return {
     ...result,
-    generalNet,
     option: {
       eligibleBase, optionTax, optionDue, excessWithholding, optionNet,
       paymentDifference: result.generalDue - optionDue,
@@ -74,6 +73,10 @@ function mount(form) {
   const $ = selector => document.querySelector(selector);
   const result = $('#iva-result');
   const empty = $('#iva-empty');
+  const emptyTitle = empty.querySelector('.empty-v');
+  const emptyNote = empty.querySelector('.tiny');
+  const announcement = $('#iva-announcement');
+  const resultTitle = $('#res-title');
   const status = $('#iva-status');
   const verdict = $('#iva-verdict');
   const set = (selector, text) => { const el = $(selector); if (el) el.textContent = text; };
@@ -102,13 +105,18 @@ function mount(form) {
     peek.querySelector('[data-peek]').textContent = peekText;
   };
 
-  const showEmpty = (title, note = 'El resultado aparece al momento.') => {
+  const announce = message => {
+    if (announcement.textContent !== message) announcement.textContent = message;
+  };
+
+  const showEmpty = (title, note, alert = true) => {
     peekText = '';
     updatePeek();
     result.hidden = true;
     empty.hidden = false;
-    empty.querySelector('.empty-v').textContent = title;
-    empty.querySelector('.tiny').textContent = note;
+    emptyTitle.textContent = title;
+    emptyNote.textContent = note;
+    announce(alert ? title + '. ' + note : '');
   };
 
   const syncRetention = () => {
@@ -117,12 +125,18 @@ function mount(form) {
     withheld.value = base ? (Math.round(base * retentionRate * 100) / 100).toString() : '';
   };
 
-  const calculate = () => {
+  const calculate = (submitted = false) => {
     const data = new FormData(form);
     const numeric = name => data.get(name) === '' || data.get(name) === null ? 0 : Number(data.get(name));
-    if (!numeric('at16') && !numeric('at0')) return showEmpty('Captura lo que cobras en el mes');
     const invalid = [...form.elements].find(field => field.willValidate && !field.validity.valid);
     if (invalid) return showEmpty('Revisa este dato', `${invalid.closest('label')?.querySelector('.lbl')?.textContent || 'Un importe'}: ${invalid.validationMessage}`);
+    const enteredSales = ['at16', 'at0', 'exempt'].some(name => {
+      const amount = data.get(name);
+      return amount !== null && amount !== '';
+    });
+    if (!enteredSales) {
+      return showEmpty('Captura las ventas que cobraste', 'El resultado se actualiza al cambiar tus cifras.', submitted);
+    }
 
     let calc;
     try {
@@ -152,15 +166,20 @@ function mount(form) {
 
     const generalCost = calc.generalNet;
     if (!option) {
+      const unknownRegime = data.get('regime') === 'sin-confirmar';
+      const message = unknownRegime ? 'Mostramos el cálculo habitual' : 'La opción del 7% no aplica';
+      const note = unknownRegime ? 'Si confirmas que estás en RESICO, selecciona tu régimen para ver los dos escenarios.' : calc.reason;
       verdict.dataset.tone = 'neutral';
-      set('[data-verdict="value"]', 'La opción del 7% no aplica');
-      set('[data-verdict="year"]', calc.reason);
+      set('[data-verdict="value"]', message);
+      set('[data-verdict="explanation"]', note);
+      set('[data-verdict="annual"]', '');
       set('[data-verdict="note"]', '');
       setBars(generalCost, null);
       status.textContent = '';
       peek.dataset.tone = 'neutral';
-      peekText = 'El 7% no aplica';
+      peekText = 'Cálculo habitual';
       updatePeek();
+      announce(message + '. ' + note);
       return;
     }
 
@@ -173,15 +192,19 @@ function mount(form) {
     render('import-option', calc.importTax);
 
     const savings = option.netSavings;
+    const difference = fmt(Math.abs(savings));
+    const message = savings > 0 ? `Con el 7% son ${difference} menos` : savings < 0 ? `Con el 7% son ${difference} más` : 'El costo es el mismo';
     verdict.dataset.tone = savings > 0 ? 'good' : savings < 0 ? 'bad' : 'neutral';
-    set('[data-verdict="value"]', savings > 0 ? `Ahorras ${fmt(savings)}` : savings < 0 ? `Pagas ${fmt(-savings)} más` : 'Pagas lo mismo');
-    set('[data-verdict="year"]', savings ? `con la opción del 7% · ≈ ${fmt(Math.abs(savings) * 12)} al año` : 'en los dos escenarios');
-    set('[data-verdict="note"]', savings >= 0
-      ? `Te conviene mientras el IVA de tus gastos sea menor a ${fmt(option.breakEvenCredit)} al mes.`
-      : `Solo te convendría si el IVA de tus gastos bajara de ${fmt(option.breakEvenCredit)} al mes.`);
+    set('[data-verdict="value"]', message);
+    set('[data-verdict="explanation"]', savings ? 'Diferencia estimada para este mes.' : 'Esta simulación da el mismo costo en los dos escenarios.');
+    set('[data-verdict="annual"]', savings ? `Si las mismas cifras se repitieran 12 meses, la diferencia anual sería de ${fmt(Math.abs(savings) * 12)}.` : '');
+    const comparisonHint = option.breakEvenCredit > 0
+      ? `Con estas ventas y retenciones, el 7% cuesta menos si puedes descontar menos de ${fmt(option.breakEvenCredit)} de IVA.`
+      : '';
+    set('[data-verdict="note"]', comparisonHint);
     setBars(generalCost, option.optionNet);
     peek.dataset.tone = verdict.dataset.tone;
-    peekText = $('[data-verdict="value"]').textContent + (savings ? ' con el 7%' : '');
+    peekText = savings ? `${difference} ${savings > 0 ? 'menos' : 'más'} con el 7%` : 'El costo es el mismo';
     updatePeek();
 
     const notes = [];
@@ -189,11 +212,12 @@ function mount(form) {
     if (option.excessWithholding) notes.push(`Te retienen ${fmt(option.excessWithholding)} más que el 7%, y ese excedente no se recupera.`);
     if (option.includesZeroRate) notes.push('Incluimos tus cobros a tasa 0% en la base del 7% (lectura literal de la ley).');
     status.textContent = notes.join(' ');
+    announce(message + ' este mes.');
   };
 
   const setBars = (generalCost, optionCost) => {
     const max = Math.max(Math.abs(generalCost), Math.abs(optionCost ?? 0), 1);
-    const width = value => `${Math.max(2, Math.round(Math.abs(value) / max * 100))}%`;
+    const width = value => `${Math.round(Math.abs(value) / max * 100)}%`;
     $('[data-bar="general"]').style.width = width(generalCost);
     set('[data-bar-v="general"]', generalCost < 0 ? `${fmt(-generalCost)} a favor` : fmt(generalCost));
     const optionRow = $('.bar-row.opt');
@@ -224,7 +248,12 @@ function mount(form) {
   }));
   form.addEventListener('input', schedule);
   form.addEventListener('change', schedule);
-  form.addEventListener('submit', event => { event.preventDefault(); calculate(); });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    clearTimeout(timer);
+    calculate(true);
+    resultTitle.focus();
+  });
   calculate();
 }
 
