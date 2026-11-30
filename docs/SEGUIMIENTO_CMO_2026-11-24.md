@@ -56,7 +56,7 @@ La coincidencia permite diseñar una integración limitada al Typeform de portad
 3. Asociar la visita a través de una referencia temporal y comprobar que conserva el consentimiento de analítica antes de emitir. Verificar el identificador de Calendly contra una cita confirmada. Guardar una clave de deduplicación y separar los envíos ya confirmados de los fallos ambiguos que requieran conciliación. GA4 recibe únicamente el evento y la información de sesión necesaria.
 4. Validar que una cita de prueba con consentimiento genera un evento en GA4. Comprobar con datos sintéticos que la repetición del mismo webhook, un intento sin consentimiento y una respuesta sin reserva válida no producen eventos adicionales. Verificar que la apertura y el envío del Typeform funcionan durante una caída del receptor.
 
-El 30 de noviembre se configuró el subdominio de cuenta `finabiz-mx.workers.dev` que Cloudflare exigía para cargar código. Se cargó `finabiz-booking-conversion` en modo `validate` con su Durable Object de SQLite. También se cargó `finabiz-demo-redirect`. Se confirmó un despliegue por Worker, con sus URLs `workers.dev` y sus vistas previas desactivadas, sin rutas ni dominios asociados. Más tarde se verificó que `GA4_API_SECRET` estaba guardado como texto y se convirtió a un secreto del Worker. Se mantuvieron el modo `validate` y el Durable Object. El endpoint de depuración de GA4 aceptó la estructura de un evento sintético sin mensajes de validación. Ese endpoint no comprueba la clave del flujo ni registra el evento en los informes. La prueba de una cita real y la conexión de los proveedores siguen pendientes. [Validación de Measurement Protocol](https://developers.google.com/analytics/devguides/collection/protocol/ga4/validating-events)
+El 30 de noviembre se configuró el subdominio de cuenta `finabiz-mx.workers.dev` que Cloudflare exigía para cargar código. Se cargó `finabiz-booking-conversion` en modo `validate` con su Durable Object de SQLite. También se cargó `finabiz-demo-redirect`. Se confirmó un despliegue por Worker, con sus URLs `workers.dev` y sus vistas previas desactivadas, sin rutas ni dominios asociados. Más tarde se verificó que `GA4_API_SECRET` estaba guardado como texto y se convirtió a un secreto del Worker. Se mantuvieron el modo `validate` y el Durable Object. El endpoint de depuración de GA4 aceptó la estructura de un evento sintético sin mensajes de validación. Ese endpoint no comprueba la clave del flujo ni registra el evento en los informes. Se verificó el tipo de sesión de orientación activo de 30 minutos y se configuró `CALENDLY_EVENT_TYPE_URI` en el Worker. Los conectores disponibles siguen sin exponer la administración de los webhooks firmados. La prueba de una cita real y la conexión de los proveedores siguen pendientes. [Validación de Measurement Protocol](https://developers.google.com/analytics/devguides/collection/protocol/ga4/validating-events)
 
 ## Dominio y cambios editoriales
 
@@ -91,7 +91,7 @@ Lighthouse local informó CLS de 0 y puntuaciones de 100 en accesibilidad, prác
 
 Se compararon nueve rutas en cinco formatos de pantalla, de 320 a 1366 px, con recursos externos bloqueados. Se consolidó la franja de confianza de los CTA en el CSS compartido de reserva. Seis capturas del componente coincidieron píxel por píxel y el documento no desbordó horizontalmente en las 45 combinaciones. Axe no detectó infracciones automáticas en las nueve vistas de 390 px y dejó contraste pendiente de comprobación manual en siete.
 
-El recorrido por teclado detectó que Escape podía devolver el foco al contenido principal en lugar del enlace que abrió el formulario. La rama de QA añade la restauración tras la navegación por historial. En Chromium a 390 px se verificó que Escape, Atrás y el botón de cierre devuelven el foco al enlace que abrió el formulario. Las pruebas con VoiceOver en iOS y TalkBack en Android requieren dispositivos que no están disponibles en este entorno. [PR #69](https://github.com/finabizmx/finabiz-site/pull/69)
+El recorrido por teclado detectó que Escape podía devolver el foco al contenido principal en lugar del enlace que abrió el formulario. El PR #69 publicado restaura el foco tras la navegación por historial. En Chromium a 390 px se verificó que Escape, Atrás y el botón de cierre devuelven el foco al enlace que abrió el formulario. Las pruebas con VoiceOver en iOS y TalkBack en Android requieren dispositivos que no están disponibles en este entorno. [PR #69](https://github.com/finabizmx/finabiz-site/pull/69)
 
 ### Preparación de revisión legal
 
@@ -99,7 +99,11 @@ El recorrido por teclado detectó que Escape podía devolver el foco al contenid
 - **Tratamiento de los webhooks.** El borrador de medición limita lo remitido a GA4 y requiere consentimiento de analítica. Los proveedores remitirían sus notificaciones completas al receptor en Cloudflare. Revisar el tratamiento de esos datos, el alcance de la suscripción, las finalidades y la retención antes de conectar producción. [PR #67](https://github.com/finabizmx/finabiz-site/pull/67)
 - **Términos, secciones 6 y 8.** La portada y Arquitectura anuncian un cronograma acordado por propuesta. La sección 8 activa el plazo de 60 días cuando la oferta u Orden mencione expresamente, entre otros supuestos, la Arquitectura de Claridad Fiscal. Esa redacción puede introducir dudas si una Orden identifica la Arquitectura y fija un plazo propio. Validar con asesoría legal el disparador del compromiso, la prelación, el Día de Inicio, la suspensión y el remedio sin honorarios adicionales. Contrastar la cláusula con las Órdenes y contratos vigentes antes de proponer cambios públicos. [Términos vigentes](https://finabiz.mx/terminos-y-condiciones.html)
 
-Se documentó la revisión técnica para asesoría legal. Los avisos y los términos publicados conservan su texto. Se corrigió la cabecera de ISR y se simplificaron los campos y resultados de IVA en una rama de revisión. [PR #70](https://github.com/finabizmx/finabiz-site/pull/70)
+Se documentó la revisión técnica para asesoría legal. Los avisos y los términos publicados conservan su texto. El PR #70 publicado corrigió la cabecera de ISR y simplificó los campos y resultados de IVA. Los cuatro archivos de las calculadoras coinciden con el código publicado. [PR #70](https://github.com/finabizmx/finabiz-site/pull/70)
+
+## Ubicación de los clics en GA4
+
+Finabiz creó la dimensión «Ubicación del CTA» con ámbito Evento y parámetro `cta_location`. Una captura del listado confirmó el registro y su tarea de Notion quedó completada. La dimensión se aplica a los eventos posteriores al registro.
 
 ## Reenvío del demo reactivado
 
@@ -114,7 +118,7 @@ Se configuró el enlace proporcionado por Finabiz y se asoció `demo.finabiz.mx`
 | Media | Privacidad y términos | Resolver la discrepancia de controles de cookies, revisar el tratamiento del nuevo receptor y obtener revisión jurídica de la cláusula de 60 días. |
 | Media | Accesibilidad móvil | Ejecutar las pruebas manuales en Safari iOS y Chrome Android con VoiceOver y TalkBack. Verificar foco, zoom, contraste y formularios en los dispositivos. |
 | Media | Indexación y rendimiento | Inspeccionar las dos URLs en Search Console. Medir Core Web Vitals con datos de campo cuando haya muestra suficiente. |
-| Media | Deuda técnica | El primer componente compartido está en revisión. Continuar por bloques con regresión visual. Las cinco cabeceras HTTP ya están activas y verificadas. |
+| Media | Deuda técnica | El primer componente compartido se publicó en el PR #69. Continuar por bloques con regresión visual. Las cinco cabeceras HTTP ya están activas y verificadas. |
 
 
 Ver [auditoría CMO](AUDITORIA_CMO_2026-11-24.md), [reauditoría UX/UI](REAUDITORIA_UX_UI_2026-11-23.md) y [roadmap](ROADMAP_OPTIMIZACION_WEB.md) para los criterios detallados por fase.
