@@ -56,7 +56,7 @@ La coincidencia permite diseñar una integración limitada al Typeform de portad
 3. Asociar la visita a través de una referencia temporal y comprobar que conserva el consentimiento de analítica antes de emitir. Verificar el identificador de Calendly contra una cita confirmada. Guardar una clave de deduplicación y separar los envíos ya confirmados de los fallos ambiguos que requieran conciliación. GA4 recibe únicamente el evento y la información de sesión necesaria.
 4. Validar que una cita de prueba con consentimiento genera un evento en GA4. Comprobar con datos sintéticos que la repetición del mismo webhook, un intento sin consentimiento y una respuesta sin reserva válida no producen eventos adicionales. Verificar que la apertura y el envío del Typeform funcionan durante una caída del receptor.
 
-El 30 de noviembre se configuró el subdominio de cuenta `finabiz-mx.workers.dev` que Cloudflare exigía para cargar código. Se cargó `finabiz-booking-conversion` en modo `validate` con su Durable Object de SQLite. También se cargó `finabiz-demo-redirect`. Se confirmó un despliegue por Worker, con sus URLs `workers.dev` y sus vistas previas desactivadas, sin rutas ni dominios asociados. Para la prueba falta guardar el secreto del flujo web como `GA4_API_SECRET` en Cloudflare y comprobar la respuesta del endpoint de depuración antes de conectar los proveedores.
+El 30 de noviembre se configuró el subdominio de cuenta `finabiz-mx.workers.dev` que Cloudflare exigía para cargar código. Se cargó `finabiz-booking-conversion` en modo `validate` con su Durable Object de SQLite. También se cargó `finabiz-demo-redirect`. Se confirmó un despliegue por Worker, con sus URLs `workers.dev` y sus vistas previas desactivadas, sin rutas ni dominios asociados. Más tarde se verificó que `GA4_API_SECRET` estaba guardado como texto y se convirtió a un secreto del Worker. Se mantuvieron el modo `validate` y el Durable Object. El endpoint de depuración de GA4 aceptó la estructura de un evento sintético sin mensajes de validación. Ese endpoint no comprueba la clave del flujo ni registra el evento en los informes. La prueba de una cita real y la conexión de los proveedores siguen pendientes. [Validación de Measurement Protocol](https://developers.google.com/analytics/devguides/collection/protocol/ga4/validating-events)
 
 ## Dominio y cambios editoriales
 
@@ -85,7 +85,7 @@ Medianas de tres solicitudes GET comprimidas por ruta en producción. El tiempo 
 | IVA RESICO | 180 ms | 4.1 kB | 100 | 1.54 s |
 | Cumplimiento y Optimización Fiscal | 151 ms | 4.1 kB | 97 | 2.21 s |
 
-Lighthouse local informó CLS de 0 y puntuaciones de 100 en accesibilidad, prácticas recomendadas y SEO en las cuatro muestras. Se mantienen pendientes las métricas de campo con tráfico y proveedores reales. PageSpeed Insights respondió HTTP 429. El Chromium de Lighthouse recibió un error de cadena TLS en el entorno de prueba al cargar la portada, aunque las solicitudes públicas de curl sí verificaron TLS.
+Lighthouse local informó CLS de 0 y puntuaciones de 100 en accesibilidad, prácticas recomendadas y SEO en las cuatro muestras. Se mantienen pendientes las métricas de campo con tráfico y proveedores reales. PageSpeed Insights respondió HTTP 429. El Chromium de Lighthouse recibió un error de cadena TLS en el entorno de prueba al cargar la portada, aunque las solicitudes públicas de curl sí verificaron TLS. En una ejecución posterior desde la interfaz oficial de PageSpeed, la portada publicada obtuvo 97 en rendimiento móvil, con LCP de laboratorio de 1.65 s y CLS de 0. El panel de usuarios reales indicó «Sin datos». [Informe de PageSpeed](https://pagespeed.web.dev/analysis/https-finabiz-mx/pndpzsvc2wmh7a4mjn68gf?form_factor=mobile)
 
 ### Accesibilidad y CSS
 
@@ -99,18 +99,22 @@ El recorrido por teclado detectó que Escape podía devolver el foco al contenid
 - **Tratamiento de los webhooks.** El borrador de medición limita lo remitido a GA4 y requiere consentimiento de analítica. Los proveedores remitirían sus notificaciones completas al receptor en Cloudflare. Revisar el tratamiento de esos datos, el alcance de la suscripción, las finalidades y la retención antes de conectar producción. [PR #67](https://github.com/finabizmx/finabiz-site/pull/67)
 - **Términos, secciones 6 y 8.** La portada y Arquitectura anuncian un cronograma acordado por propuesta. La sección 8 activa el plazo de 60 días cuando la oferta u Orden mencione expresamente, entre otros supuestos, la Arquitectura de Claridad Fiscal. Esa redacción puede introducir dudas si una Orden identifica la Arquitectura y fija un plazo propio. Validar con asesoría legal el disparador del compromiso, la prelación, el Día de Inicio, la suspensión y el remedio sin honorarios adicionales. Contrastar la cláusula con las Órdenes y contratos vigentes antes de proponer cambios públicos. [Términos vigentes](https://finabiz.mx/terminos-y-condiciones.html)
 
-Se documentó la revisión técnica para asesoría legal. Los avisos y los términos publicados conservan su texto.
+Se documentó la revisión técnica para asesoría legal. Los avisos y los términos publicados conservan su texto. Se corrigió la cabecera de ISR y se simplificaron los campos y resultados de IVA en una rama de revisión. [PR #70](https://github.com/finabizmx/finabiz-site/pull/70)
+
+## Reenvío del demo reactivado
+
+Se configuró el enlace proporcionado por Finabiz y se asoció `demo.finabiz.mx` al Worker dedicado. Por HTTPS se verificó un solo salto `302` hacia Claude, destino `200`, consulta descartada y `404` en una ruta inexistente. [PR #68](https://github.com/finabizmx/finabiz-site/pull/68)
 
 ## Pendientes al 30 de noviembre de 2026
 
 | Prioridad | Pendiente | Criterio de cierre |
 |---|---|---|
-| Alta | Medición de reservas desde la portada | El Worker está cargado en Cloudflare en modo de validación. Falta guardar el secreto de GA4, completar la prueba aislada y conectar los proveedores para comprobar un solo evento real con consentimiento. [PR #67](https://github.com/finabizmx/finabiz-site/pull/67) |
+| Alta | Medición de reservas desde la portada | El Worker está cargado en Cloudflare en modo de validación. Se comprobó el secreto y el formato del evento sintético. Falta conectar los proveedores y comprobar un solo evento real con consentimiento. [PR #67](https://github.com/finabizmx/finabiz-site/pull/67) |
 | Media | Acceso desde Telcel | Finabiz confirmó carga normal del dominio raíz en su iPhone con 5G y proxy activo. Contrastar con otra línea para ampliar la evidencia y solicitar al operador la causa original si reaparece el fallo. |
 | Media | Privacidad y términos | Resolver la discrepancia de controles de cookies, revisar el tratamiento del nuevo receptor y obtener revisión jurídica de la cláusula de 60 días. |
 | Media | Accesibilidad móvil | Ejecutar las pruebas manuales en Safari iOS y Chrome Android con VoiceOver y TalkBack. Verificar foco, zoom, contraste y formularios en los dispositivos. |
 | Media | Indexación y rendimiento | Inspeccionar las dos URLs en Search Console. Medir Core Web Vitals con datos de campo cuando haya muestra suficiente. |
 | Media | Deuda técnica | El primer componente compartido está en revisión. Continuar por bloques con regresión visual. Las cinco cabeceras HTTP ya están activas y verificadas. |
-| Baja | Reenvío de demo | El Worker está cargado en la cuenta de Finabiz. El archivo de zona exportado contiene dos registros A de GoDaddy y la URL de Claude se administra en Reenvío. Falta obtener esa URL, asociar el dominio, verificar HTTPS y comprobar el reenvío 302 y la ruta inexistente. [PR #68](https://github.com/finabizmx/finabiz-site/pull/68) |
+
 
 Ver [auditoría CMO](AUDITORIA_CMO_2026-11-24.md), [reauditoría UX/UI](REAUDITORIA_UX_UI_2026-11-23.md) y [roadmap](ROADMAP_OPTIMIZACION_WEB.md) para los criterios detallados por fase.
