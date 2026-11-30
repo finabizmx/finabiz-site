@@ -119,6 +119,10 @@ test('analytics and attribution remain off until an affirmative choice and stop 
   assert.equal(window.dataLayer[1][2].ad_storage, 'denied');
   window.finabizAnalytics.track('click_whatsapp', 'engagement');
   assert.equal(window.dataLayer.at(-1)[1], 'click_whatsapp');
+  window.finabizAnalytics.track('click_whatsapp', 'engagement', 'cta_final');
+  assert.equal(window.dataLayer.at(-1)[2].cta_location, 'cta_final');
+  window.finabizAnalytics.track('click_whatsapp', 'engagement', 'correo@example.invalid');
+  assert.equal(window.dataLayer.at(-1)[2].cta_location, undefined);
   preferences.click();
   choices[0].click();
   assert.equal(persistent.get(consentKey), 'denied');

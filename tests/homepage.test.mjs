@@ -72,7 +72,7 @@ test('the approved homepage retains its primary landmark and direct reservation 
   assert.match(html, /href="#main-content" class="skip-link"/);
   assert.match(html, /<main id="main-content" tabindex="-1">/);
   assert.match(html, /La estructura fiscal y financiera<br\/>\s*<span[^>]+>que impulsa tu negocio\./);
-  assert.equal((html.match(/href="https:\/\/form\.typeform\.com\/to\/ykt2ayIi"[^>]*js-tf-cta/g) || []).length, 6);
+  assert.equal((html.match(/href="https:\/\/form\.typeform\.com\/to\/ykt2ayIi"[^>]*js-tf-cta/g) || []).length, 8);
   assert.match(html, /<dialog[^>]+aria-label="Formulario previo a tu llamada de orientación"/);
   assert.match(html, /<a href="https:\/\/form\.typeform\.com\/to\/ykt2ayIi"[^>]*>Abrir formulario directamente/);
   scripts.forEach(source => new Script(source));
@@ -141,7 +141,7 @@ test('booking separates click, start and submit without forwarding response iden
   window.emit('message', { data: { type: 'form-submit', formId: 'ykt2ayIi' } });
   options.onStarted({ formId: 'unrelated' });
   options.onSubmit({ formId: 'unrelated' });
-  assert.deepEqual(hits, [['click_agendar_llamada', 'engagement']]);
+  assert.deepEqual(hits, [['click_agendar_llamada', 'engagement', 'contenido']]);
   const response = { formId: 'ykt2ayIi', responseId: 'private-response' };
   options.onStarted(response);
   options.onStarted(response);

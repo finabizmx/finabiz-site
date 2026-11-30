@@ -79,7 +79,7 @@
   }
 
   const hero = document.querySelector('.hero-editorial');
-  const depth = hero?.querySelector('.hero-depth-stack');
+  const depth = hero?.querySelector('.hero-depth-stack, .hero-rook-float');
   if (depth && typeof matchMedia === 'function') {
     const tracking = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 920px) and (prefers-reduced-motion: no-preference)');
     let frame = 0;
@@ -106,4 +106,62 @@
     hero.addEventListener('pointerleave', resetDepth);
     tracking.addEventListener?.('change', resetDepth);
   }
+})();
+
+// Comparador "Sin estructura / Con Finabiz"
+(() => {
+  const toggle = document.querySelector('.shift-toggle');
+  const panel = document.getElementById('shift-panel');
+  if (!toggle || !panel) return;
+  const tabs = Array.from(toggle.querySelectorAll('[data-shift]'));
+  function select(state, focus) {
+    toggle.dataset.state = state;
+    panel.dataset.state = state;
+    tabs.forEach(tab => {
+      const on = tab.dataset.shift === state;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (on) { panel.setAttribute('aria-labelledby', tab.id); if (focus) tab.focus(); }
+    });
+  }
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => select(tab.dataset.shift));
+    tab.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      select(tab.dataset.shift === 'sin' ? 'con' : 'sin', true);
+    });
+  });
+  toggle.dataset.state = 'con';
+  select('con');
+})();
+
+// Método: la línea de progreso y la etapa activa avanzan mientras la sección está a la vista
+(() => {
+  const list = document.querySelector('.method-premium .method-stages');
+  if (!list) return;
+  const stages = Array.from(list.children);
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0, timer = 0, hovering = false;
+  function activate(i) {
+    index = i;
+    stages.forEach((stage, n) => stage.classList.toggle('is-active', n === i));
+    list.style.setProperty('--method-progress', String(stages.length > 1 ? i / (stages.length - 1) : 1));
+  }
+  function start() {
+    if (reduce || timer) return;
+    timer = setInterval(() => { if (!hovering) activate((index + 1) % stages.length); }, 3200);
+  }
+  function stop() { clearInterval(timer); timer = 0; }
+  stages.forEach((stage, n) => {
+    stage.addEventListener('mouseenter', () => { hovering = true; activate(n); });
+    stage.addEventListener('mouseleave', () => { hovering = false; });
+    stage.addEventListener('focusin', () => activate(n));
+    stage.addEventListener('click', () => activate(n));
+  });
+  activate(0);
+  if (reduce) { activate(stages.length - 1); return; }
+  if (typeof IntersectionObserver === 'function') {
+    new IntersectionObserver(entries => { entries[0].isIntersecting ? start() : stop(); }, { threshold: 0.35 }).observe(list);
+  } else start();
 })();

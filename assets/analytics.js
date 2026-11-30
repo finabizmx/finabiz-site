@@ -78,6 +78,7 @@
   }
 
   const payload = { page_location: pageLocation.href, page_referrer: referrerOrigin };
+  const ctaLocations = new Set(['menu', 'hero', 'pasos', 'cta_final', 'flotante', 'articulo', 'faq', 'footer', 'calculadora', 'contenido']);
   const trackedEvents = new Set(['click_agendar_llamada', 'formulario_iniciado', 'formulario_completado', 'click_whatsapp']);
   if (pagePath === '/agenda.html') trackedEvents.add('llamada_agendada');
   const adsDenied = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
@@ -87,9 +88,10 @@
   let tag;
   window.finabizAnalytics = {
     get attribution() { return attribution; },
-    track(name, category) {
+    track(name, category, location) {
       if (consent !== 'granted' || !trackedEvents.has(name) || typeof window.gtag !== 'function') return false;
-      window.gtag('event', name, { ...payload, event_category: category, page_path: pagePath });
+      const place = ctaLocations.has(location) ? { cta_location: location } : {};
+      window.gtag('event', name, { ...payload, event_category: category, page_path: pagePath, ...place });
       return true;
     },
   };

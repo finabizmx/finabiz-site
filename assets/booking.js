@@ -7,8 +7,16 @@
   const status = document.getElementById('tfOverlayStatus');
 
   const analytics = window.finabizAnalytics;
-  function track(name, category) {
-    analytics?.track(name, category);
+  function track(name, category, location) {
+    analytics?.track(name, category, location);
+  }
+  function ctaLocation(link) {
+    if (typeof link.closest !== 'function' || typeof link.matches !== 'function') return 'contenido';
+    if (link.matches('#floatCta, .whatsapp-cta')) return 'flotante';
+    const places = [['nav, header', 'menu'], ['.hero', 'hero'], ['.ux-steps', 'pasos'], ['.cta-final', 'cta_final'],
+      ['.article-body, .article-cta-inline', 'articulo'], ['#faq', 'faq'], ['.footer', 'footer'], ['.iva-page, .calc', 'calculadora']];
+    for (const [selector, name] of places) if (link.closest(selector)) return name;
+    return 'contenido';
   }
 
   let sdkRequest;
@@ -107,7 +115,7 @@
     updateLink();
     window.addEventListener('finabiz-analytics-preference', updateLink);
     link.addEventListener('click', event => {
-      track('click_agendar_llamada', 'engagement');
+      track('click_agendar_llamada', 'engagement', ctaLocation(link));
       if (link.closest('dialog')) return;
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (typeof overlay?.showModal !== 'function' || !host || !status || !closeButton) return;
@@ -127,7 +135,7 @@
   });
 
   document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => {
-    link.addEventListener('click', () => track('click_whatsapp', 'engagement'));
+    link.addEventListener('click', () => track('click_whatsapp', 'engagement', ctaLocation(link)));
   });
 
   if (!overlay || !closeButton || !host || !status) return;

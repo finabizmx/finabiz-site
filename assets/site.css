@@ -1958,3 +1958,123 @@
   .hero--sub .eyebrow, .hero--sub .breadcrumb { margin-bottom:12px; }
   .hero--sub .hero-subtitle { margin-bottom:20px; }
 }
+
+/* Autodiagnóstico interactivo (10 señales) */
+.senal-check { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:6px 14px; margin:-4px 0 6px; border:1px solid rgba(27,38,84,.18); border-radius:999px; background:#fff; font:600 14px/1.2 "IBM Plex Sans", sans-serif; color:var(--blue-ink); cursor:pointer; }
+.senal-check input { width:20px; height:20px; accent-color:var(--orange, #F28C28); cursor:pointer; }
+.senal-check:has(input:checked) { background:#FFF4E8; border-color:var(--orange, #F28C28); }
+.senal-check:focus-within { outline:2px solid var(--blue, #1B2654); outline-offset:3px; }
+.senal-score { border:1px solid rgba(27,38,84,.14); border-left:6px solid #79839b; border-radius:10px; padding:16px 18px; margin:20px 0 24px; background:#F6F7FB; }
+.senal-score[data-tone=good] { border-left-color:#1f7a4d; background:#eef8f2; }
+.senal-score[data-tone=warn] { border-left-color:#c98a12; background:#fdf8ec; }
+.senal-score[data-tone=bad] { border-left-color:#b4541a; background:#fdf3ec; }
+.senal-score p { margin:0; }
+.senal-score-k { font:600 11px/1 "IBM Plex Mono", monospace; letter-spacing:.08em; text-transform:uppercase; color:#43506d; }
+.senal-score-v { font-family:"Archivo", sans-serif; font-weight:700; font-size:clamp(18px,2.4vw,22px); color:var(--blue-ink); margin:8px 0 4px !important; line-height:1.3; }
+.senal-score-n { color:#43506d; font-size:15px; line-height:1.55; }
+
+/* ═══════════ UX 2026-11: conversión y visuales ═══════════ */
+/* Rejillas de 4 tarjetas: 2×2 en vez de 3+1 */
+@media (min-width: 561px) {
+  .svc-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1100px) {
+  .svc-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Franja de confianza del CTA final */
+.cta-trust { display: flex; align-items: center; gap: 14px; margin-top: 22px; color: rgba(255,255,255,.78); font-size: 14px; line-height: 1.45; }
+.cta-faces { display: inline-flex; flex: none; }
+.cta-faces img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #1B2654; box-shadow: 0 0 0 2px rgba(255,255,255,.22); }
+.cta-faces img + img { margin-left: -12px; }
+.cta-trust strong { color: #fff; font-weight: 600; }
+.cta-checks { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 13px; color: rgba(255,255,255,.82); }
+.cta-checks li { display: inline-flex; align-items: center; gap: 6px; }
+.cta-checks li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: rgba(255,140,0,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.4 2.4L12 5.2' fill='none' stroke='%23FF8C00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat; }
+.cta-wa { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.3); padding-bottom: 2px; transition: border-color .2s; }
+.cta-wa:hover { border-color: #25D366; }
+.cta-wa svg { width: 18px; height: 18px; }
+
+/* Cómo funciona la orientación */
+.ux-steps { background: #fff; padding: var(--section-y) 0; border-top: 1px solid var(--line); }
+.ux-steps ol { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; position: relative; }
+.ux-steps li { position: relative; padding: 26px 24px 24px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, #fff 0%, var(--blue-50) 100%); }
+.ux-steps li::before { counter-increment: s; content: "0" counter(s); display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--blue-ink); color: #fff; font: 600 14px "IBM Plex Mono", monospace; margin-bottom: 16px; }
+.ux-steps li:last-child::before { background: var(--orange); color: var(--blue-ink); }
+.ux-steps h3 { font-family: "Archivo", sans-serif; font-size: 19px; color: var(--blue-ink); margin: 0 0 6px; letter-spacing: -.01em; }
+.ux-steps p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.ux-steps .ux-time { display: inline-block; margin-top: 12px; font: 600 11px/1 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-ink); }
+.ux-steps-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 30px; }
+.ux-steps-cta .ux-wa-link { color: var(--blue); font-weight: 500; font-size: 15px; }
+@media (max-width: 760px) { .ux-steps ol { grid-template-columns: 1fr; } }
+
+/* Diagramas */
+.ux-figure { margin: 34px 0; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+.ux-figure figcaption { font-size: 13.5px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+.ux-figure .ux-fig-title { font: 600 11px/1 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--orange-ink); margin: 0 0 14px; }
+.ux-figure svg { width: 100%; height: auto; display: block; }
+.ux-figure svg text { font-family: "IBM Plex Sans", sans-serif; }
+.ux-section-figure { max-width: 880px; }
+
+/* Progreso de lectura en artículos */
+.ux-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 60; background: var(--orange); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+
+/* Dock móvil: agendar + WhatsApp juntos */
+@media (max-width: 560px) {
+  .float-cta { left: 12px; right: 70px; bottom: 12px; justify-content: center; padding: 15px 16px; font-size: 14.5px; border-radius: 14px; }
+  body:has(.float-cta.show) .whatsapp-cta { display: grid; right: 12px; bottom: 12px; width: 50px; height: 50px; border-radius: 14px; opacity: 1; }
+  body:has(.float-cta.show) .footer { padding-bottom: 84px; }
+  .hero-trustline { letter-spacing: .06em; font-size: 11px; line-height: 1.6; }
+}
+@media (prefers-reduced-motion: reduce) { .ux-progress { display: none; } }
+
+/* Diagrama de cascada en HTML (legible en móvil) */
+.ux-wf { display: grid; gap: 12px; }
+.ux-wf-row { display: grid; grid-template-columns: minmax(150px, 1.1fr) 2fr minmax(78px, auto); align-items: center; gap: 14px; }
+.ux-wf-l { font-size: 15px; color: var(--ink); line-height: 1.3; }
+.ux-wf-row.is-total .ux-wf-l, .ux-wf-row.is-result .ux-wf-l { font-weight: 600; }
+.ux-wf-bar { position: relative; height: 22px; border-radius: 7px; background: var(--blue-50); overflow: hidden; }
+.ux-wf-bar i { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--blue-ink); }
+.ux-wf-row.is-minus .ux-wf-bar i { background: var(--orange); }
+.ux-wf-row.is-result .ux-wf-bar i { background: #1f7a4d; }
+.ux-wf-v { font: 600 15px "IBM Plex Mono", monospace; text-align: right; color: var(--blue-ink); white-space: nowrap; }
+.ux-wf-row.is-minus .ux-wf-v { color: var(--orange-ink); }
+.ux-wf-row.is-result .ux-wf-v { color: #1f7a4d; }
+@media (max-width: 640px) {
+  .ux-wf-row { grid-template-columns: 1fr auto; grid-template-areas: "l v" "b b"; gap: 6px 12px; }
+  .ux-wf-l { grid-area: l; font-size: 14px; } .ux-wf-v { grid-area: v; font-size: 14px; } .ux-wf-bar { grid-area: b; height: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ux-wf-bar i { animation: ux-grow .9s cubic-bezier(.2,.7,.2,1) both; transform-origin: 0 50%; }
+  @keyframes ux-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* Línea de tiempo */
+.ux-tl { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
+.ux-tl::before { content: ""; position: absolute; left: 8%; right: 8%; top: 9px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #1f7a4d 0 22%, var(--blue) 22% 100%); opacity: .35; }
+.ux-tl li { position: relative; padding-top: 30px; text-align: center; display: grid; gap: 4px; }
+.ux-tl li::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 22px; height: 22px; border-radius: 50%; background: var(--blue-ink); box-shadow: 0 0 0 5px #fff; }
+.ux-tl li.is-early::before { background: #1f7a4d; }
+.ux-tl li.is-end::before { background: var(--orange); }
+.ux-tl b { font-family: "Archivo", sans-serif; font-size: 16px; color: var(--blue-ink); }
+.ux-tl li.is-end b { color: var(--orange-ink); }
+.ux-tl span { font-size: 14px; color: var(--muted); line-height: 1.4; padding-inline: 8px; }
+.ux-tl-warn { margin: 18px 0 0 !important; padding: 12px 16px; border-radius: 12px; background: #fdf1e7; color: #8a4a12 !important; font-size: 14.5px !important; line-height: 1.5; }
+@media (max-width: 640px) {
+  .ux-tl { grid-template-columns: 1fr; gap: 18px; padding-left: 34px; }
+  .ux-tl::before { left: 10px; right: auto; top: 8px; bottom: 8px; width: 4px; height: auto; background: linear-gradient(180deg, #1f7a4d 0 30%, var(--blue) 30% 100%); }
+  .ux-tl li { padding-top: 0; text-align: left; }
+  .ux-tl li::before { left: -24px; top: 2px; transform: translateX(-50%); }
+  .ux-tl span { padding-inline: 0; }
+}
+.ux-figure .ux-fig-title { font-size: 11px !important; margin-bottom: 18px !important; }
+.ux-figure figcaption { font-size: 13.5px !important; }
+
+/* FAQ de inicio: segundo grupo plegado */
+.faq-more { margin-top: 18px; }
+.faq-more > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: 600 15px "IBM Plex Sans", sans-serif; color: var(--blue-ink); transition: border-color .2s, box-shadow .2s; }
+.faq-more > summary::-webkit-details-marker { display: none; }
+.faq-more > summary::after { content: "+"; font: 600 16px "IBM Plex Mono", monospace; color: var(--orange-ink); }
+.faq-more[open] > summary { margin-bottom: 8px; }
+.faq-more[open] > summary::after { content: "–"; }
+.faq-more > summary:hover { border-color: var(--blue); box-shadow: 0 8px 18px -12px rgba(27,38,84,.35); }
