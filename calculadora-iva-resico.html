@@ -82,60 +82,71 @@
       <div class="calc-container">
         <p class="eyebrow">Calculadora · RESICO 2027</p>
         <h1>¿Te conviene pagar el IVA al 7%?</h1>
-        <p class="lead">Compara la opción del 7% con la mecánica general usando un mes típico de tu negocio.</p>
+        <p class="lead">Usa las cifras de un mes para estimar cuánto te cuesta el IVA con el cálculo habitual y con la opción del 7% de RESICO.</p>
+        <p class="hero-note">La opción del 7% cambia cómo calculas tu pago al SAT. El IVA que cobras en tus facturas sigue igual.</p>
       </div>
     </section>
 
     <div class="calc-container iva-grid calc-iva" id="iva">
       <form id="iva-form" class="iva-card iva-form" novalidate aria-label="Datos de tu mes">
         <fieldset class="iva-step">
-          <legend><span class="num">1</span> Tu régimen</legend>
-          <div class="seg" role="radiogroup">
-            <label><input type="radio" name="regime" value="fisica" checked><span>RESICO persona física</span></label>
+          <legend><span class="num" aria-hidden="true">1</span> ¿En qué régimen estás?</legend>
+          <p class="step-help">Puedes consultarlo en tu Constancia de Situación Fiscal.</p>
+          <div class="seg">
+            <label><input type="radio" name="regime" value="fisica"><span>RESICO persona física</span></label>
             <label><input type="radio" name="regime" value="moral"><span>RESICO persona moral</span></label>
             <label><input type="radio" name="regime" value="otro"><span>Otro régimen</span></label>
+            <label><input type="radio" name="regime" value="sin-confirmar" checked><span>No sé mi régimen</span></label>
           </div>
         </fieldset>
 
         <fieldset class="iva-step">
-          <legend><span class="num">2</span> Lo que cobras en el mes</legend>
+          <legend><span class="num" aria-hidden="true">2</span> Ventas que cobraste en el mes</legend>
           <label class="money big">
-            <span class="lbl">Cobros gravados al 16%, sin IVA</span>
-            <span class="field"><span class="cur" aria-hidden="true">$</span><input type="number" name="at16" min="0" max="999999999" step="0.01" inputmode="decimal" placeholder="100,000"></span>
+            <span class="lbl">Ventas al 16%, antes de sumar el IVA</span>
+            <span class="field"><span class="cur" aria-hidden="true">$</span><input type="number" name="at16" min="0" max="999999999" step="0.01" inputmode="decimal" placeholder="Ej. 10000" aria-describedby="at16-help"></span>
           </label>
+          <p id="at16-help" class="tiny">Si cobraste $11,600 con IVA del 16%, escribe $10,000. Captura todos los importes en pesos mexicanos.</p>
         </fieldset>
 
         <fieldset class="iva-step">
-          <legend><span class="num">3</span> El IVA de tus gastos</legend>
+          <legend><span class="num" aria-hidden="true">3</span> IVA de tus compras y gastos</legend>
           <label class="money">
-            <span class="lbl">IVA acreditable del mes</span>
-            <span class="field"><span class="cur" aria-hidden="true">$</span><input type="number" name="domesticCredit" min="0" max="999999999" step="0.01" inputmode="decimal" placeholder="0"></span>
+            <span class="lbl">IVA de gastos que puedes descontar</span>
+            <span class="field"><span class="cur" aria-hidden="true">$</span><input type="number" name="domesticCredit" min="0" max="999999999" step="0.01" inputmode="decimal" placeholder="0" aria-describedby="credit-help"></span>
           </label>
+          <p id="credit-help" class="tiny">Es el IVA acreditable de tus compras y gastos pagados en el mes. Escribe solo el IVA que cumple los requisitos. Si no tienes, déjalo vacío.</p>
           <details class="mini">
-            <summary>¿Solo sabes cuánto gastas?</summary>
+            <summary>Estimar el IVA de mis gastos al 16%</summary>
             <label class="money">
-              <span class="lbl">Gastos con factura del mes, sin IVA</span>
-              <span class="field"><span class="cur" aria-hidden="true">$</span><input type="number" id="gastos" min="0" max="999999999" step="0.01" inputmode="decimal" placeholder="0" data-helper></span>
+              <span class="lbl">Gastos del mes al 16%, antes de sumar el IVA</span>
+              <span class="field"><span class="cur" aria-hidden="true">$</span><input type="number" id="gastos" min="0" max="999999999" step="0.01" inputmode="decimal" placeholder="0" data-helper aria-describedby="gastos-help"></span>
             </label>
-            <p class="tiny">Calculamos el 16% por ti.</p>
+            <p class="tiny" id="gastos-help">Calculamos el 16% y llenamos el campo anterior. Incluye solo gastos cuyo IVA puedas descontar.</p>
           </details>
         </fieldset>
 
         <fieldset class="iva-step">
-          <legend><span class="num">4</span> El IVA que te retienen</legend>
-          <div class="chips" role="group" aria-label="Retención típica">
-            <button type="button" class="chip" data-ret="0" aria-pressed="true">Nadie</button>
-            <button type="button" class="chip" data-ret="0.106667" aria-pressed="false">Empresas · 10.67%</button>
-            <button type="button" class="chip" data-ret="0.08" aria-pressed="false">Plataformas · 8%</button>
-          </div>
+          <legend><span class="num" aria-hidden="true">4</span> ¿Te descontaron IVA al pagarte?</legend>
           <label class="money">
-            <span class="lbl">IVA retenido en el mes</span>
-            <span class="field"><span class="cur" aria-hidden="true">$</span><input type="number" name="withheld" min="0" max="999999999" step="0.01" inputmode="decimal" placeholder="0"></span>
+            <span class="lbl">IVA que te retuvieron en el mes</span>
+            <span class="field"><span class="cur" aria-hidden="true">$</span><input type="number" name="withheld" min="0" max="999999999" step="0.01" inputmode="decimal" placeholder="0" aria-describedby="withheld-help"></span>
           </label>
+          <p id="withheld-help" class="tiny">Si un cliente o plataforma te retuvo IVA, usa el total de tus comprobantes. Si nadie te retuvo, déjalo vacío.</p>
+          <details class="mini">
+            <summary>Estimar la retención</summary>
+            <p class="tiny">Usa una tasa solo si se aplicó a todas las ventas al 16% que capturaste. Si se aplicó a una parte, escribe directamente el total retenido.</p>
+            <div class="chips" role="group" aria-label="Estimación de IVA retenido">
+              <button type="button" class="chip" data-ret="0" aria-pressed="true">Sin retención</button>
+              <button type="button" class="chip" data-ret="0.106667" aria-pressed="false">Estimar al 10.67%</button>
+              <button type="button" class="chip" data-ret="0.08" aria-pressed="false">Estimar al 8%</button>
+            </div>
+          </details>
         </fieldset>
 
         <details class="more">
-          <summary>Más opciones <span>tasa 0%, exentos e importaciones</span></summary>
+          <summary>Ventas al 0%, exentas o importaciones</summary>
+          <p class="tiny">Abre esta sección si tuviste alguna de estas operaciones o un tratamiento especial.</p>
           <div class="more-grid">
             <label class="money"><span class="lbl">Cobros a tasa 0%</span><span class="field"><span class="cur" aria-hidden="true">$</span><input type="number" name="at0" min="0" max="999999999" step="0.01" inputmode="decimal" placeholder="0"></span></label>
             <label class="money"><span class="lbl">Cobros exentos</span><span class="field"><span class="cur" aria-hidden="true">$</span><input type="number" name="exempt" min="0" max="999999999" step="0.01" inputmode="decimal" placeholder="0"></span></label>
@@ -145,31 +156,40 @@
           </div>
           <label class="chk"><input type="checkbox" name="specialOperations"> Tengo estímulo fronterizo, IVA definitivo de plataformas u otro tratamiento especial</label>
         </details>
-        <button class="sr-submit" type="submit">Calcular</button>
+        <button class="calc-submit" type="submit">Ver comparación</button>
         <noscript><p class="tiny">Activa JavaScript para usar la calculadora.</p></noscript>
       </form>
 
       <aside class="iva-card iva-result" aria-labelledby="res-title">
-        <p class="eyebrow" id="res-title">Tu resultado del mes</p>
+        <h2 class="eyebrow" id="res-title" tabindex="-1">Tu resultado del mes</h2>
+        <p id="iva-announcement" class="visually-hidden" role="status" aria-atomic="true"></p>
         <div id="iva-empty" class="empty">
-          <p class="empty-v">Captura lo que cobras en el mes</p>
-          <p class="tiny">El resultado aparece al momento.</p>
+          <p class="empty-v">Captura las ventas que cobraste</p>
+          <p class="tiny">El resultado se actualiza al cambiar tus cifras.</p>
+          <details class="mini example">
+            <summary>Ver un ejemplo con $10,000</summary>
+            <p class="tiny">Si estás en RESICO, cobraste $10,000 antes de IVA y no tienes IVA de gastos ni retenciones, el cálculo habitual da $1,600 y la opción del 7% da $700. La diferencia del mes es $900.</p>
+          </details>
         </div>
         <div id="iva-result" hidden>
           <div id="iva-verdict" class="verdict" data-tone="neutral">
             <p class="verdict-v" data-verdict="value"></p>
-            <p class="verdict-y" data-verdict="year"></p>
+            <p class="verdict-y" data-verdict="explanation"></p>
           </div>
-          <div class="bars" aria-hidden="true">
-            <div class="bar-row"><span class="bar-l">General</span><span class="bar"><i data-bar="general"></i></span><b data-bar-v="general"></b></div>
-            <div class="bar-row opt"><span class="bar-l">Opción 7%</span><span class="bar"><i data-bar="option"></i></span><b data-bar-v="option"></b></div>
+          <h3 class="result-label">Costo de IVA del mes</h3>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-l">Cálculo habitual</span><span class="bar" aria-hidden="true"><i data-bar="general"></i></span><b data-bar-v="general"></b></div>
+            <div class="bar-row opt"><span class="bar-l">Opción del 7%</span><span class="bar" aria-hidden="true"><i data-bar="option"></i></span><b data-bar-v="option"></b></div>
           </div>
+          <p class="tiny cost-help">El costo incluye lo que ya te retuvieron y el efecto de un saldo a favor. El IVA pagado en aduana se muestra aparte.</p>
           <p class="pill" data-verdict="note"></p>
-          <p id="iva-status" class="tiny notes" role="status" aria-live="polite"></p>
+          <p id="iva-status" class="tiny notes"></p>
           <details class="breakdown">
-            <summary>Ver desglose</summary>
+            <summary>Ver cuánto pagarías al presentar la declaración</summary>
+            <p class="tiny notes" data-verdict="annual"></p>
+            <div class="breakdown-scroll" role="region" aria-label="Desglose del IVA" tabindex="0">
             <table>
-              <thead><tr><th scope="col">Concepto</th><th scope="col">General</th><th scope="col">7%</th></tr></thead>
+              <thead><tr><th scope="col">Concepto</th><th scope="col">Habitual</th><th scope="col">7%</th></tr></thead>
               <tbody>
                 <tr><th scope="row">IVA que cobras al cliente</th><td data-iva="transferred">—</td><td>Igual</td></tr>
                 <tr><th scope="row">Base del 7%</th><td>—</td><td data-iva="option-base">—</td></tr>
@@ -182,6 +202,7 @@
                 <tr><th scope="row">IVA de importación (aparte)</th><td data-iva="import-general">—</td><td data-iva="import-option">—</td></tr>
               </tbody>
             </table>
+            </div>
           </details>
         </div>
         <a class="cta" href="https://form.typeform.com/to/ykt2ayIi">Revisarlo con un contador <span aria-hidden="true">→</span></a>
