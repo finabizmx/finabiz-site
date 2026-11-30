@@ -60,3 +60,16 @@
 .tf-overlay-status[hidden] { display: none; }
 .tf-overlay-widget { flex: 1; min-height: 0; }
 .tf-overlay-widget iframe { display: block; width: 100%; height: 100%; }
+
+/* Franja de confianza del CTA final */
+.cta-trust { display: flex; align-items: center; gap: 14px; margin-top: 22px; color: rgba(255,255,255,.78); font-size: 14px; line-height: 1.45; }
+.cta-faces { display: inline-flex; flex: none; }
+.cta-faces img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #1B2654; box-shadow: 0 0 0 2px rgba(255,255,255,.22); }
+.cta-faces img + img { margin-left: -12px; }
+.cta-trust strong { color: #fff; font-weight: 600; }
+.cta-checks { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 13px; color: rgba(255,255,255,.82); }
+.cta-checks li { display: inline-flex; align-items: center; gap: 6px; }
+.cta-checks li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: rgba(255,140,0,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.4 2.4L12 5.2' fill='none' stroke='%23FF8C00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat; }
+.cta-wa { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.3); padding-bottom: 2px; transition: border-color .2s; }
+.cta-wa:hover { border-color: #25D366; }
+.cta-wa svg { width: 18px; height: 18px; }
