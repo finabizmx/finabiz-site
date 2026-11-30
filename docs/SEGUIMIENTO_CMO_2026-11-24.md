@@ -1,6 +1,6 @@
 # Seguimiento de conversión y consentimiento
 
-Actualizado el 27 de noviembre de 2026. Se verificó el certificado de `www.finabiz.mx` y su redirección al dominio raíz. También se confirmó en GA4 una reserva de prueba creada desde la agenda directa. Los [pendientes vigentes](#pendientes-al-27-de-noviembre-de-2026) incluyen la conexión desde Telcel y la medición de reservas iniciadas en la portada.
+Actualizado el 30 de noviembre de 2026. Se verificaron el certificado de `www.finabiz.mx`, su redirección al dominio raíz y las cinco cabeceras HTTP de Cloudflare. Finabiz confirmó el acceso desde su iPhone con datos de Telcel 5G tras activar el proxy. La agenda directa ya registró una reserva de prueba en GA4. [Pendientes vigentes](#pendientes-al-30-de-noviembre-de-2026) · [Validación de infraestructura](CABECERAS_SEGURIDAD_WEB.md)
 
 ## Conciliación histórica
 
@@ -60,19 +60,53 @@ La coincidencia permite diseñar una integración limitada al Typeform de portad
 
 El 26 de noviembre se volvió a agregar `finabiz.mx` como dominio personalizado en GitHub Pages. El CNAME de `www` apunta a `finabizmx.github.io` y GitHub Pages reporta HTTPS obligatorio con un certificado válido para ambos nombres. Las pruebas externas por IPv4 e IPv6 confirmaron el redireccionamiento 301 de `www` a `finabiz.mx`. La ruta `/arquitectura-de-claridad-fiscal.html?origen=qa` conservó ruta y consulta y devolvió HTTP 200 al seguir la redirección. [Prueba IPv4](https://api.globalping.io/v1/measurements/2Rg5Vo1ZbU1MyzRzf00021ZsD) · [Prueba IPv6](https://api.globalping.io/v1/measurements/2dqxAU6UrhEOpp4FU00021ZsD)
 
-En la línea Telcel probada persiste el timeout del dominio raíz en 4G y 5G, en varias ubicaciones y en movimiento, incluso con Defender desactivado. Desde la misma PC, la conexión TCP a `185.199.108.153:443` falló al compartir internet desde el iPhone y funcionó por Wi-Fi. La prueba usa la IP directamente y falla antes del intercambio TLS. También se reportó acceso exitoso desde una línea Movistar. Falta determinar la causa y el alcance en otras líneas Telcel.
+Antes del cambio de infraestructura, la línea Telcel probada presentaba el timeout del dominio raíz en 4G y 5G, en varias ubicaciones y en movimiento, incluso con Defender desactivado. Desde la misma PC, la conexión TCP a `185.199.108.153:443` falló al compartir internet desde el iPhone y funcionó por Wi-Fi. La prueba usa la IP directamente y falla antes del intercambio TLS. También se reportó acceso exitoso desde una línea Movistar. El 30 de noviembre Finabiz confirmó que la portada abrió con normalidad y rapidez en el mismo iPhone con datos Telcel 5G después de activar el proxy. La prueba corresponde a esa línea y dispositivo. Falta comprobar el acceso en otras líneas y confirmar la causa original con el operador.
 
 El PR #49 está publicado con los metadatos de seis páginas y los cambios aprobados sobre orientación, diagnóstico y plazos. La cláusula contractual de 60 días queda para revisión legal. [PR #49](https://github.com/finabizmx/finabiz-site/pull/49)
 
-## Pendientes al 27 de noviembre de 2026
+## QA del 30 de noviembre de 2026
+
+### Indexación
+
+La calculadora de IVA RESICO y Cumplimiento y Optimización Fiscal devolvieron HTTP 200 con sus canónicas correctas. Ambas aparecen en el sitemap y resultaron rastreables según las directivas del sitio examinadas. Search Console devolvió datos para 16 páginas del 12 al 26 de noviembre. Ninguna fila del periodo correspondió a estas dos URLs. El conector consultado expone informes de rendimiento y sitemap. Para conocer el estado de indexación de cada URL, falta la inspección individual en la propiedad de Google. [Inspección de URLs](https://support.google.com/webmasters/answer/9012289)
+
+### Rendimiento
+
+Medianas de tres solicitudes GET comprimidas por ruta en producción. El tiempo hasta el primer byte incluye la conexión de prueba. El tamaño corresponde al HTML transferido. Cada resultado de Lighthouse es una corrida móvil en una copia local con terceros bloqueados. No se midió INP de campo.
+
+| Página | TTFB de producción | HTML de producción | Lighthouse rendimiento local | LCP local |
+|---|---:|---:|---:|---:|
+| Inicio | 218 ms | 27.5 kB | 95 | 2.41 s |
+| Ecommerce | 187 ms | 11.2 kB | 94 | 2.73 s |
+| IVA RESICO | 180 ms | 4.1 kB | 100 | 1.54 s |
+| Cumplimiento y Optimización Fiscal | 151 ms | 4.1 kB | 97 | 2.21 s |
+
+Lighthouse local informó CLS de 0 y puntuaciones de 100 en accesibilidad, prácticas recomendadas y SEO en las cuatro muestras. Se mantienen pendientes las métricas de campo con tráfico y proveedores reales. PageSpeed Insights respondió HTTP 429. El Chromium de Lighthouse recibió un error de cadena TLS en el entorno de prueba al cargar la portada, aunque las solicitudes públicas de curl sí verificaron TLS.
+
+### Accesibilidad y CSS
+
+Se compararon nueve rutas en cinco formatos de pantalla, de 320 a 1366 px, con recursos externos bloqueados. Se consolidó la franja de confianza de los CTA en el CSS compartido de reserva. Seis capturas del componente coincidieron píxel por píxel y el documento no desbordó horizontalmente en las 45 combinaciones. Axe no detectó infracciones automáticas en las nueve vistas de 390 px y dejó contraste pendiente de comprobación manual en siete.
+
+El recorrido por teclado detectó que Escape podía devolver el foco al contenido principal en lugar del enlace que abrió el formulario. La rama de QA añade la restauración tras la navegación por historial. Las pruebas con VoiceOver en iOS y TalkBack en Android requieren dispositivos que no están disponibles en este entorno.
+
+### Preparación de revisión legal
+
+- **Aviso integral, sección 8.** El aviso indica que Typeform ofrece un control de cookies al abrir el formulario. La configuración del formulario de Finabiz reporta `show_cookie_consent: false`. La elección de Finabiz gobierna GA4 y la atribución de Finabiz. Los controles propios de Typeform y Calendly requieren verificación por separado. Revisar qué cookies y solicitudes introduce cada proveedor al abrirse, cuáles requieren consentimiento y qué control puede ofrecer el plan vigente. Cualquier actualización del aviso requiere aprobación del texto. [Aviso integral](https://finabiz.mx/aviso-de-privacidad.html) · [Control de cookies de Typeform](https://help.typeform.com/hc/en-us/articles/6389226218132-Activate-cookie-consent)
+- **Tratamiento de los webhooks.** El borrador de medición limita lo remitido a GA4 y requiere consentimiento de analítica. Los proveedores remitirían sus notificaciones completas al receptor en Cloudflare. Revisar el tratamiento de esos datos, el alcance de la suscripción, las finalidades y la retención antes de conectar producción. [PR #67](https://github.com/finabizmx/finabiz-site/pull/67)
+- **Términos, secciones 6 y 8.** La portada y Arquitectura anuncian un cronograma acordado por propuesta. La sección 8 activa el plazo de 60 días cuando la oferta u Orden mencione expresamente, entre otros supuestos, la Arquitectura de Claridad Fiscal. Esa redacción puede introducir dudas si una Orden identifica la Arquitectura y fija un plazo propio. Validar con asesoría legal el disparador del compromiso, la prelación, el Día de Inicio, la suspensión y el remedio sin honorarios adicionales. Contrastar la cláusula con las Órdenes y contratos vigentes antes de proponer cambios públicos. [Términos vigentes](https://finabiz.mx/terminos-y-condiciones.html)
+
+Se documentó la revisión técnica para asesoría legal. Los avisos y los términos publicados conservan su texto.
+
+## Pendientes al 30 de noviembre de 2026
 
 | Prioridad | Pendiente | Criterio de cierre |
 |---|---|---|
-| Alta | Acceso desde Telcel | Contrastar con otra línea Telcel y obtener un diagnóstico del operador. Confirmar carga repetida del dominio raíz con los datos móviles afectados. |
-| Alta | Medición de reservas desde la portada | La prueba confirmó la relación por identificador entre Typeform y Calendly. Falta usarla para atribuir `llamada_agendada` a la sesión de portada con consentimiento y verificar la entrega en GA4. |
-| Media | Privacidad y términos | Alinear el aviso integral con los controles efectivos de Typeform y Calendly. Revisar la cláusula contractual de 60 días con autorización para cualquier cambio de texto legal. |
-| Media | Accesibilidad móvil | Ejecutar pruebas manuales en Safari iOS y Chrome Android con VoiceOver y TalkBack. Verificar foco, zoom, contraste y formularios. |
-| Media | Indexación y rendimiento | Inspeccionar en Search Console el comparador IVA RESICO y la página de Cumplimiento y Optimización Fiscal. Medir producción con terceros activos y revisar métricas de campo cuando haya muestra suficiente. El laboratorio móvil local registró LCP de 2.73 s en Ecommerce y 2.58 s en Diagnóstico y Primer empleado, frente al objetivo de 2.5 s. |
-| Media | Deuda técnica | Consolidar reglas CSS compartidas con regresión visual por componente. Los cambios de cabeceras HTTP que excedan lo configurable en GitHub Pages requieren una decisión de infraestructura. |
+| Alta | Medición de reservas desde la portada | La prueba documentó la relación por identificador entre Typeform y Calendly. El Worker y su activación están en el PR #67. Falta conectar la propiedad de Finabiz, validar un evento en GA4 y verificar que se emite una sola vez con consentimiento. |
+| Media | Acceso desde Telcel | Finabiz confirmó carga normal del dominio raíz en su iPhone con 5G y proxy activo. Contrastar con otra línea para ampliar la evidencia y solicitar al operador la causa original si reaparece el fallo. |
+| Media | Privacidad y términos | Resolver la discrepancia de controles de cookies, revisar el tratamiento del nuevo receptor y obtener revisión jurídica de la cláusula de 60 días. |
+| Media | Accesibilidad móvil | Ejecutar las pruebas manuales en Safari iOS y Chrome Android con VoiceOver y TalkBack. Verificar foco, zoom, contraste y formularios en los dispositivos. |
+| Media | Indexación y rendimiento | Inspeccionar las dos URLs en Search Console. Medir Core Web Vitals con datos de campo cuando haya muestra suficiente. |
+| Media | Deuda técnica | El primer componente compartido está en revisión. Continuar por bloques con regresión visual. Las cinco cabeceras HTTP ya están activas y verificadas. |
+| Baja | Reenvío de demo | Configurar en Cloudflare el destino del Tablero Financiero Nova MX, verificar HTTPS y comprobar el reenvío 302 y la ruta inexistente. |
 
 Ver [auditoría CMO](AUDITORIA_CMO_2026-11-24.md), [reauditoría UX/UI](REAUDITORIA_UX_UI_2026-11-23.md) y [roadmap](ROADMAP_OPTIMIZACION_WEB.md) para los criterios detallados por fase.
