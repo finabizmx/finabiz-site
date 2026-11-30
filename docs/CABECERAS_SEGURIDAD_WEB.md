@@ -89,3 +89,7 @@ Finabiz desplegó la regla mediante **Rules → Overview → Create rule → Res
 - La ruta interior de `www` devolvió `301` al dominio raíz por HTTPS y conservó `/arquitectura-de-claridad-fiscal.html?origen=qa`. El destino final devolvió `200` tras un solo salto con validación TLS correcta.
 - En Chrome, el comparador de IVA calculó una diferencia mensual de $900.00 al simular $10,000 de cobros gravados sin IVA acreditable ni retenido. El CTA de portada abrió Typeform y permitió llegar a la primera pregunta obligatoria. Calendly cargó dentro de la agenda y permitió avanzar un mes. El alcance de esta prueba termina antes del envío del formulario y la confirmación de una reserva. La entrega de eventos de GA4 queda fuera de esta comprobación.
 - El cliente HTTP de Python recibió `403` con el código `1010` de Cloudflare. Los resultados de interacción corresponden a Chrome y los códigos HTTP de la muestra corresponden a `curl`.
+
+### Reactivación de demo.finabiz.mx · 30 de noviembre de 2026
+
+Finabiz proporcionó el destino público del Tablero Financiero Nova MX. Se configuró en el Worker `finabiz-demo-redirect` y se asoció únicamente `demo.finabiz.mx` como dominio personalizado. Las pruebas HTTPS verificaron `302` en GET y HEAD, eliminación de `?origen=qa`, `404` para una ruta inexistente y respuesta `200` en Claude tras un salto. La comprobación HTTP completó la validación TLS. [Demo público](https://demo.finabiz.mx/)
