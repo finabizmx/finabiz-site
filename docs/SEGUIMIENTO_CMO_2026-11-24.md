@@ -87,7 +87,7 @@ Lighthouse local informó CLS de 0 y puntuaciones de 100 en accesibilidad, prác
 
 Se compararon nueve rutas en cinco formatos de pantalla, de 320 a 1366 px, con recursos externos bloqueados. Se consolidó la franja de confianza de los CTA en el CSS compartido de reserva. Seis capturas del componente coincidieron píxel por píxel y el documento no desbordó horizontalmente en las 45 combinaciones. Axe no detectó infracciones automáticas en las nueve vistas de 390 px y dejó contraste pendiente de comprobación manual en siete.
 
-El recorrido por teclado detectó que Escape podía devolver el foco al contenido principal en lugar del enlace que abrió el formulario. La rama de QA añade la restauración tras la navegación por historial. Las pruebas con VoiceOver en iOS y TalkBack en Android requieren dispositivos que no están disponibles en este entorno.
+El recorrido por teclado detectó que Escape podía devolver el foco al contenido principal en lugar del enlace que abrió el formulario. La rama de QA añade la restauración tras la navegación por historial. En Chromium a 390 px se verificó que Escape, Atrás y el botón de cierre devuelven el foco al enlace que abrió el formulario. Las pruebas con VoiceOver en iOS y TalkBack en Android requieren dispositivos que no están disponibles en este entorno. [PR #69](https://github.com/finabizmx/finabiz-site/pull/69)
 
 ### Preparación de revisión legal
 
@@ -107,6 +107,6 @@ Se documentó la revisión técnica para asesoría legal. Los avisos y los térm
 | Media | Accesibilidad móvil | Ejecutar las pruebas manuales en Safari iOS y Chrome Android con VoiceOver y TalkBack. Verificar foco, zoom, contraste y formularios en los dispositivos. |
 | Media | Indexación y rendimiento | Inspeccionar las dos URLs en Search Console. Medir Core Web Vitals con datos de campo cuando haya muestra suficiente. |
 | Media | Deuda técnica | El primer componente compartido está en revisión. Continuar por bloques con regresión visual. Las cinco cabeceras HTTP ya están activas y verificadas. |
-| Baja | Reenvío de demo | Configurar en Cloudflare el destino del Tablero Financiero Nova MX, verificar HTTPS y comprobar el reenvío 302 y la ruta inexistente. |
+| Baja | Reenvío de demo | El Worker pasó la simulación de despliegue y las pruebas locales. Configurar en Cloudflare el enlace del Tablero Financiero Nova MX, verificar HTTPS y comprobar el reenvío 302 y la ruta inexistente. [PR #68](https://github.com/finabizmx/finabiz-site/pull/68) |
 
 Ver [auditoría CMO](AUDITORIA_CMO_2026-11-24.md), [reauditoría UX/UI](REAUDITORIA_UX_UI_2026-11-23.md) y [roadmap](ROADMAP_OPTIMIZACION_WEB.md) para los criterios detallados por fase.
