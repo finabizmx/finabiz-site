@@ -56,6 +56,8 @@ La coincidencia permite diseñar una integración limitada al Typeform de portad
 3. Asociar la visita a través de una referencia temporal y comprobar que conserva el consentimiento de analítica antes de emitir. Verificar el identificador de Calendly contra una cita confirmada. Guardar una clave de deduplicación y separar los envíos ya confirmados de los fallos ambiguos que requieran conciliación. GA4 recibe únicamente el evento y la información de sesión necesaria.
 4. Validar que una cita de prueba con consentimiento genera un evento en GA4. Comprobar con datos sintéticos que la repetición del mismo webhook, un intento sin consentimiento y una respuesta sin reserva válida no producen eventos adicionales. Verificar que la apertura y el envío del Typeform funcionan durante una caída del receptor.
 
+El 30 de noviembre se configuró el subdominio de cuenta `finabiz-mx.workers.dev` que Cloudflare exigía para cargar código. Se cargó `finabiz-booking-conversion` en modo `validate` con su Durable Object de SQLite. También se cargó `finabiz-demo-redirect`. Se confirmó un despliegue por Worker, con sus URLs `workers.dev` y sus vistas previas desactivadas, sin rutas ni dominios asociados. Para la prueba falta guardar el secreto del flujo web como `GA4_API_SECRET` en Cloudflare y comprobar la respuesta del endpoint de depuración antes de conectar los proveedores.
+
 ## Dominio y cambios editoriales
 
 El 26 de noviembre se volvió a agregar `finabiz.mx` como dominio personalizado en GitHub Pages. El CNAME de `www` apunta a `finabizmx.github.io` y GitHub Pages reporta HTTPS obligatorio con un certificado válido para ambos nombres. Las pruebas externas por IPv4 e IPv6 confirmaron el redireccionamiento 301 de `www` a `finabiz.mx`. La ruta `/arquitectura-de-claridad-fiscal.html?origen=qa` conservó ruta y consulta y devolvió HTTP 200 al seguir la redirección. [Prueba IPv4](https://api.globalping.io/v1/measurements/2Rg5Vo1ZbU1MyzRzf00021ZsD) · [Prueba IPv6](https://api.globalping.io/v1/measurements/2dqxAU6UrhEOpp4FU00021ZsD)
@@ -69,6 +71,8 @@ El PR #49 está publicado con los metadatos de seis páginas y los cambios aprob
 ### Indexación
 
 La calculadora de IVA RESICO y Cumplimiento y Optimización Fiscal devolvieron HTTP 200 con sus canónicas correctas. Ambas aparecen en el sitemap y resultaron rastreables según las directivas del sitio examinadas. Search Console devolvió datos para 16 páginas del 12 al 26 de noviembre. Ninguna fila del periodo correspondió a estas dos URLs. El conector consultado expone informes de rendimiento y sitemap. Para conocer el estado de indexación de cada URL, falta la inspección individual en la propiedad de Google. [Inspección de URLs](https://support.google.com/webmasters/answer/9012289)
+
+GA4 registró dos visualizaciones de Cumplimiento y Optimización Fiscal entre el 12 y el 30 de noviembre, una el 28 y otra el 29. La calculadora no devolvió filas para el mismo periodo. La muestra incluye un día actual parcial y corresponde a medición de tráfico. Tampoco hubo filas para esas páginas en la consulta de Search Console del 12 al 27 de noviembre.
 
 ### Rendimiento
 
@@ -101,12 +105,12 @@ Se documentó la revisión técnica para asesoría legal. Los avisos y los térm
 
 | Prioridad | Pendiente | Criterio de cierre |
 |---|---|---|
-| Alta | Medición de reservas desde la portada | La prueba documentó la relación por identificador entre Typeform y Calendly. El Worker y su activación están en el PR #67. Falta conectar la propiedad de Finabiz, validar un evento en GA4 y verificar que se emite una sola vez con consentimiento. |
+| Alta | Medición de reservas desde la portada | El Worker está cargado en Cloudflare en modo de validación. Falta guardar el secreto de GA4, completar la prueba aislada y conectar los proveedores para comprobar un solo evento real con consentimiento. [PR #67](https://github.com/finabizmx/finabiz-site/pull/67) |
 | Media | Acceso desde Telcel | Finabiz confirmó carga normal del dominio raíz en su iPhone con 5G y proxy activo. Contrastar con otra línea para ampliar la evidencia y solicitar al operador la causa original si reaparece el fallo. |
 | Media | Privacidad y términos | Resolver la discrepancia de controles de cookies, revisar el tratamiento del nuevo receptor y obtener revisión jurídica de la cláusula de 60 días. |
 | Media | Accesibilidad móvil | Ejecutar las pruebas manuales en Safari iOS y Chrome Android con VoiceOver y TalkBack. Verificar foco, zoom, contraste y formularios en los dispositivos. |
 | Media | Indexación y rendimiento | Inspeccionar las dos URLs en Search Console. Medir Core Web Vitals con datos de campo cuando haya muestra suficiente. |
 | Media | Deuda técnica | El primer componente compartido está en revisión. Continuar por bloques con regresión visual. Las cinco cabeceras HTTP ya están activas y verificadas. |
-| Baja | Reenvío de demo | El Worker pasó la simulación de despliegue y las pruebas locales. Configurar en Cloudflare el enlace del Tablero Financiero Nova MX, verificar HTTPS y comprobar el reenvío 302 y la ruta inexistente. [PR #68](https://github.com/finabizmx/finabiz-site/pull/68) |
+| Baja | Reenvío de demo | El Worker está cargado en la cuenta de Finabiz. El archivo de zona exportado contiene dos registros A de GoDaddy y la URL de Claude se administra en Reenvío. Falta obtener esa URL, asociar el dominio, verificar HTTPS y comprobar el reenvío 302 y la ruta inexistente. [PR #68](https://github.com/finabizmx/finabiz-site/pull/68) |
 
 Ver [auditoría CMO](AUDITORIA_CMO_2026-11-24.md), [reauditoría UX/UI](REAUDITORIA_UX_UI_2026-11-23.md) y [roadmap](ROADMAP_OPTIMIZACION_WEB.md) para los criterios detallados por fase.
