@@ -81,3 +81,9 @@ Pendientes la validación de proveedores y métricas reales, los ajustes de pres
 ## Cabeceras HTTP en producción · 30 de noviembre de 2026
 
 - WEB-11. Finabiz activó cinco cabeceras en Cloudflare para la raíz y `www`. Se verificaron los valores en nueve respuestas HTTPS, los tipos MIME de los recursos y el `301` canónico con ruta y consulta intactas. Chrome comprobó un cálculo de IVA, la primera pregunta de Typeform y la carga del calendario de la agenda. La [validación de infraestructura](CABECERAS_SEGURIDAD_WEB.md#activación-y-verificación-de-cabeceras-del-30-de-noviembre-de-2026) registra el alcance de las pruebas. [PR #53](https://github.com/finabizmx/finabiz-site/pull/53)
+
+## Calculadoras de ISR e IVA · 30 de noviembre de 2026
+
+- ISR. La hoja de estilos de IVA sobrescribía el fondo de la cabecera y ocultaba sus enlaces en móvil. Se aisló el estilo de ISR, se verificó el contraste de la cabecera y se ajustaron los campos y los indicadores de foco en ambos esquemas de color.
+- IVA. La calculadora empieza con el régimen sin confirmar, explica cómo separar el IVA de los cobros y muestra un ejemplo mensual. La estimación de retenciones queda como ayuda opcional. El comparativo distingue el costo del mes y el importe por pagar al SAT. Si la opción del 7% no está disponible, se sigue mostrando el costo habitual. El botón visible lleva al resultado y el texto principal se anuncia a lectores de pantalla compatibles.
+- Validación con 38 pruebas de Node, auditoría estática, Chromium en cuatro tamaños y esquemas claro y oscuro. Axe no reportó infracciones automáticas en las cuatro vistas móviles probadas. La comprobación manual con VoiceOver y TalkBack requiere un dispositivo compatible.
