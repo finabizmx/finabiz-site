@@ -3,7 +3,7 @@
   "description": "Cabeceras HTTP del sitio público de Finabiz",
   "expression": "http.host in {\"finabiz.mx\" \"www.finabiz.mx\"}",
   "action": "rewrite",
-  "enabled": false,
+  "enabled": true,
   "action_parameters": {
     "headers": {
       "Content-Security-Policy": {
