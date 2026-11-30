@@ -1,0 +1,15 @@
+{
+  "name": "finabiz-demo-redirect-preview",
+  "main": "./demo-redirect.mjs",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "preview_urls": false,
+  "env": {
+    "production": {
+      "name": "finabiz-demo-redirect",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [{ "pattern": "demo.finabiz.mx", "custom_domain": true }]
+    }
+  }
+}
