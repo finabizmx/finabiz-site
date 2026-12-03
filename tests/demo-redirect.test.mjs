@@ -10,12 +10,21 @@ test('demo redirects GET and HEAD to the fixed HTTPS artifact and drops the inco
     const response = worker.fetch(request('/?origen=qa', method), { DEMO_DESTINATION: target });
     assert.equal(response.status, 302);
     assert.equal(response.headers.get('Location'), target);
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
   }
 });
 
 test('demo keeps the 404 for unknown paths', () => {
   const response = worker.fetch(request('/ruta-qa'), { DEMO_DESTINATION: target });
   assert.equal(response.status, 404);
+});
+
+test('demo serves the redirect only for read requests', () => {
+  const request = new Request('https://demo.finabiz.mx/', { method: 'POST' });
+  const response = worker.fetch(request, { DEMO_DESTINATION: target });
+  assert.equal(response.status, 405);
+  assert.equal(response.headers.get('Allow'), 'GET, HEAD');
+  assert.equal(response.headers.has('Location'), false);
 });
 
 test('demo rejects missing, non-HTTPS, unrelated and parameterized targets', () => {
