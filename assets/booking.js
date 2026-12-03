@@ -5,6 +5,7 @@
   const host = document.getElementById('tfOverlayWidget');
   const closeButton = document.getElementById('tfOverlayClose');
   const status = document.getElementById('tfOverlayStatus');
+  const conversionEnabled = document.currentScript?.dataset.bookingConversion === 'true';
 
   const analytics = window.finabizAnalytics;
   function track(name, category, location) {
@@ -68,6 +69,26 @@
     if (seen.has(response)) return;
     seen.add(response);
     track(name, 'lead');
+    return response;
+  }
+
+  async function linkConfirmedBooking(event) {
+    const response = recordFormEvent(event, submitted, 'formulario_completado');
+    if (!conversionEnabled || !response || location.origin !== 'https://finabiz.mx'
+        || location.pathname !== '/' || !/^[a-z0-9_-]{24,80}$/i.test(response)) return;
+    try {
+      const session = await analytics?.bookingSession?.();
+      if (!session) return;
+      await fetch('/api/booking-conversion/browser', {
+        method: 'POST',
+        credentials: 'omit',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...session, response_id: response, analytics_granted: true }),
+      });
+    } catch {
+      // An unavailable analytics service must never interrupt the reservation.
+    }
   }
 
   async function mount() {
@@ -94,7 +115,7 @@
           setStatus('');
         },
         onStarted(event) { recordFormEvent(event, started, 'formulario_iniciado'); },
-        onSubmit(event) { recordFormEvent(event, submitted, 'formulario_completado'); },
+        onSubmit: linkConfirmedBooking,
       });
       mounted = true;
     } catch {
