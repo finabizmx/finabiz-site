@@ -4,6 +4,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta charset="utf-8">
 <script defer src="assets/analytics.js"></script>
+<script defer src="assets/booking.js"></script>
 <title>Calculadora de regímenes: RESICO vs. Actividad Empresarial | Finabiz</title>
 <meta name="description" content="Compara cuánto ISR pagarías como persona física o moral: RESICO, Actividad Empresarial, plataformas y régimen general, con tus ventas, margen, sueldo y deducciones.">
 <meta name="robots" content="index, follow">
@@ -59,6 +60,9 @@
 @media (max-width:480px){.isr-page .two{grid-template-columns:1fr}}
 .isr-page .chk+.money,.isr-page .money+.chk,.isr-page .money+.tiny+.chk{margin-top:12px}
 .isr-page .tiny+.money{margin-top:14px}
+.isr-page .ex-btn{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;min-height:44px;padding:10px 14px;border:1.5px dashed #b9c2e0;border-radius:12px;background:#f8f9fd;color:var(--blue);font:600 .9rem/1.3 var(--f-b);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.isr-page .ex-btn:hover{border-color:var(--blue);background:#eef1fb}
+.isr-page .ex-btn span{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;background:#e3e8f8;font:600 .9rem var(--f-m)}
 .isr-page .field input:focus-visible,.isr-page .field select:focus-visible{outline:0}
 .isr-page .calc-validation{color:var(--bad);font-size:.85rem;margin:6px 0 0}
 .isr-page .calc-validation:empty{display:none}
@@ -243,10 +247,7 @@
         <div id="isr-empty" class="empty">
           <p class="empty-v">Captura tus ventas y tu margen</p>
           <p class="tiny">El resultado se actualiza al cambiar tus cifras.</p>
-          <details class="mini example">
-            <summary>Ver un ejemplo con $60,000 al mes</summary>
-            <p class="tiny" id="ejemplo-texto"></p>
-          </details>
+          <button type="button" class="ex-btn" id="ejemplo"><span aria-hidden="true">+</span>Probar con un ejemplo: $60,000 al mes y 20% de margen</button>
         </div>
         <div id="isr-result" hidden>
           <div id="verdict"></div>
@@ -304,7 +305,7 @@
       <details>
         <summary>Cómo calculamos y fuentes</summary>
         <p class="foot">Cálculo de ISR aproximado con la tarifa del ISR 2026 (arts. 96 y 152 de la Ley del ISR; Anexo 8 de la RMF 2026), la tabla de RESICO Persona Física (art. 113-E), las tasas de retención de plataformas (art. 113-A de la Ley del ISR y art. 25, fr. VI, de la Ley de Ingresos 2026) y la tasa de 30% de personas morales (arts. 9 y 212). Las deducciones personales se aplican con el tope general del art. 151; en los regímenes distintos de Actividad Empresarial solo reducen el ISR de tu sueldo y otros ingresos. En persona moral se asume que todo lo facturado se cobró en el año, sin PTU ni pérdidas, y una retención de 10% sobre dividendos (art. 140). El comparativo muestra el ISR del año: los pagos provisionales (coeficiente de utilidad del art. 14 en régimen general; utilidad por flujo del art. 211 en RESICO Persona Moral) cambian cuándo pagas, no cuánto, porque la declaración anual los ajusta. No incluye IVA, subsidio al empleo, pérdidas de años anteriores ni gastos de constitución de una sociedad. El cálculo corresponde al ejercicio 2026. Es una herramienta informativa: no sustituye la opinión de un contador ni de un abogado. Finabiz · <a href="/#contacto">Contacto</a>.</p>
-        <p class="tiny">Simulación orientativa; no sustituye una revisión de tu caso. Te puede servir también la <a href="calculadora-iva-resico.html">calculadora de IVA RESICO 2027</a> y nuestra guía de <a href="blog-provision-de-impuestos-declaracion-anual.html">provisión de impuestos</a>.</p>
+        <p class="tiny">Simulación orientativa; no sustituye una revisión de tu caso. Te puede servir también la <a href="calculadora-iva-resico.html">calculadora de IVA RESICO 2027</a> y nuestra guía de <a href="blog-cierre-de-ano-fiscal.html">cierre de año fiscal</a>.</p>
       </details>
     </section>
   </main>
@@ -477,8 +478,12 @@ function chart(p){
   $('cross').textContent=txt;
 }
 $('f').addEventListener('submit',function(event){event.preventDefault();render();var t=$('res-title');t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});t.focus({preventScroll:true});});
-(function(){var e=calc({ventas:60000,meses:12,margen:.20,sueldo:0,otros:0,dedper:0,socio:false,plat:false,platTasa:.025,retiro:1,divtasa:.10,h:[0,0,0,0,0]},.20);
-  $('ejemplo-texto').innerHTML='Con ventas de $60,000 al mes con IVA y margen de 20%: RESICO Persona Física '+fmt(e.pf.total)+' al año, Actividad Empresarial '+fmt(e.pae.total)+' y persona moral '+fmt(e.pm.total)+' (30% de la utilidad más 10% al retirar dividendos).';})();
+$('ejemplo').addEventListener('click',function(){
+  $('ventas').value='60000';$('margen').value='20';if(!$('meses').value)$('meses').value='12';
+  render();
+  var v=$('ventas');v.focus({preventScroll:true});
+  if(matchMedia('(max-width:860px)').matches){var t=$('res-title');t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+});
 Array.prototype.forEach.call($('f').querySelectorAll('input,select'),function(e){e.addEventListener('input',render);e.addEventListener('change',render);});
 render();
 })();
