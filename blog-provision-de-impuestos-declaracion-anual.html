@@ -116,7 +116,7 @@
     <div class="article-meta reveal">
       <span>Por Víctor Pérez, Director General</span>
       <span>15 de diciembre de 2026</span>
-      <span>10 min de lectura</span>
+      <span>12 min de lectura</span>
       <span>Cálculo de impuestos · Declaración anual</span>
     </div>
   </div>
@@ -126,7 +126,8 @@
   <nav class="article-toc" aria-label="En este artículo"><p>En este artículo</p><ul>
     <li><a href="#provisionar">Provisionar no es pagar antes: es apartar con un número</a></li>
     <li><a href="#regimen">Qué ajusta la declaración anual en cada régimen</a></li>
-    <li><a href="#metodo">El método en cuatro pasos</a></li>
+    <li><a href="#calculo">Cómo se calcula el ISR del año en cada régimen</a></li>
+    <li><a href="#metodo">El método en cuatro pasos (Actividad Empresarial y Profesional)</a></li>
     <li><a href="#tarifa">La tarifa anual del ISR 2026</a></li>
     <li><a href="#ejemplo">Ejemplo: cuánto debe apartar Ana para enero y abril</a></li>
     <li><a href="#sorpresas">De dónde salen las sorpresas de abril</a></li>
@@ -165,14 +166,45 @@
   <p>Si tienes una persona moral con trabajadores, agrega a la provisión la participación de los trabajadores en las utilidades (PTU), que se paga dentro de los 60 días siguientes al vencimiento de la anual: a más tardar a finales de mayo.</p>
   <p>El IVA, en cambio, se paga mes a mes y no tiene declaración anual: el IVA de diciembre vence en enero y también es parte de lo que tienes que apartar.</p>
 
-  <h2 id="metodo">El método en cuatro pasos</h2>
-  <p>Este es el método para una persona física en Actividad Empresarial y Profesional, el régimen donde la anual más cambia el resultado. En persona moral la lógica es la misma, con tasa de 30% en lugar de la tarifa.</p>
+  <h2 id="calculo">Cómo se calcula el ISR del año en cada régimen</h2>
+  <p>Antes de proyectar, identifica cuál de estos cálculos te corresponde. Cambian tres cosas: sobre qué se calcula el impuesto (ingresos o utilidad), cuándo cuenta un ingreso (al cobrarlo o al facturarlo) y qué tasa se aplica.</p>
+  <ul>
+    <li><strong>RESICO Persona Física: tasa por ingresos cobrados.</strong> ISR = ingresos efectivamente cobrados del año, sin IVA, por la tasa de la tabla (de 1% a 2.5%). No hay deducciones de ningún tipo, y la tasa del renglón se aplica a todo el ingreso, no solo al excedente.</li>
+    <li><strong>Actividad Empresarial y Profesional: tarifa progresiva sobre la utilidad.</strong> Utilidad = ingresos cobrados − deducciones pagadas. A la utilidad se le restan las deducciones personales y al resultado se le aplica la tarifa del artículo 152 (de 1.92% a 35%, por renglones). Se suman tus otros ingresos, como un sueldo.</li>
+    <li><strong>Plataformas con retención definitiva: la retención es el impuesto.</strong> La plataforma retiene un porcentaje de tus ventas sin IVA (2.5% en venta de bienes y servicios generales en 2026, por la Ley de Ingresos 2026). Solo aplica si optaste por esa modalidad, tus ingresos del año anterior no pasaron de $300,000 y no tienes otros ingresos además de los de plataformas (salvo sueldos o intereses); no hay deducciones.</li>
+    <li><strong>RESICO Persona Moral: 30% sobre la utilidad por flujo.</strong> Utilidad = ingresos cobrados − deducciones pagadas en el año. ISR = 30% de esa utilidad. No hay deducciones personales.</li>
+    <li><strong>Persona moral, régimen general: 30% sobre el resultado fiscal.</strong> Los ingresos se acumulan al facturar, entregar o cobrar, lo que ocurra primero, aunque no los hayas cobrado; los gastos se deducen al devengarse, salvo los pagos a personas físicas, que se deducen al pagarlos. Al resultado se le resta la PTU pagada y las pérdidas de años anteriores, y se aplica 30%.</li>
+  </ul>
+  <p>Así cambia el ISR del año con las mismas cifras: $1,450,000 de ingresos cobrados, $550,000 de gastos deducibles pagados y $40,000 de deducciones personales.</p>
+  <small class="article-scroll-hint" hidden>Desliza o usa las flechas para ver más columnas.</small>
+  <div class="article-table-wrap" tabindex="0" role="region" aria-label="ISR del año con las mismas cifras en cada régimen">
+    <table class="article-table">
+      <thead><tr><th>Régimen</th><th>Base del impuesto</th><th>Tasa</th><th>ISR del año</th></tr></thead>
+      <tbody>
+        <tr><td><strong>RESICO Persona Física</strong></td><td>$1,450,000 de ingresos cobrados</td><td>2% (renglón de hasta $2.5 millones)</td><td>$29,000</td></tr>
+        <tr><td><strong>Actividad Empresarial y Profesional</strong></td><td>$900,000 de utilidad − $40,000 de deducciones personales = $860,000</td><td>Tarifa del artículo 152 (renglón de 30%)</td><td>$182,833.03</td></tr>
+        <tr><td><strong>Plataformas con retención definitiva</strong></td><td>No aplica: los ingresos rebasan $300,000</td><td>—</td><td>—</td></tr>
+        <tr><td><strong>RESICO Persona Moral</strong></td><td>$900,000 de utilidad por flujo</td><td>30%</td><td>$270,000</td></tr>
+        <tr><td><strong>Persona moral, régimen general</strong></td><td>$900,000, si todo lo facturado se cobró en el año y no hay PTU ni pérdidas</td><td>30%</td><td>$270,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Dos precisiones antes de sacar conclusiones. En persona moral, el 30% lo paga la sociedad; cuando reparte esa utilidad a sus socios personas físicas como dividendo, se les retiene un 10% adicional. Y no todos pueden elegir cualquier régimen: RESICO tiene tope de ingresos y excluye, por ejemplo, a quien es socio de una sociedad. Para comparar con tus propios números, usa nuestra <a href="calculadora-regimenes-fiscales.html">calculadora de regímenes fiscales</a>.</p>
+
+  <h2 id="metodo">El método en cuatro pasos (Actividad Empresarial y Profesional)</h2>
+  <p>Este es el método para una persona física en Actividad Empresarial y Profesional, el régimen donde la anual más cambia el resultado. En los demás regímenes el método es el mismo y solo cambia el paso 3, como se explica al final de esta sección.</p>
   <ol>
     <li><strong>Toma tus cifras reales de enero a noviembre:</strong> ingresos efectivamente cobrados y gastos efectivamente pagados, sin IVA. Solo cuentan los gastos que cumplen requisitos: CFDI a tu nombre, pago con medios electrónicos si es mayor de $2,000 y relación con tu actividad.</li>
     <li><strong>Estima diciembre</strong> con lo que ya sabes: facturas por cobrar que sí vas a cobrar este mes y gastos que vas a pagar. Sé conservador con los ingresos y estricto con los gastos.</li>
     <li><strong>Calcula el ISR del año con la tarifa anual:</strong> a la utilidad del año réstale tus deducciones personales comprobables, ubica el resultado en la tarifa y aplica la cuota fija más el porcentaje sobre el excedente del límite inferior.</li>
     <li><strong>Resta lo que ya pagaste a cuenta</strong> (pagos provisionales y retenciones con su comprobante). Lo que queda es lo que falta pagar del ejercicio. Súmale el IVA de diciembre y tendrás tu provisión, separada por fecha de vencimiento.</li>
   </ol>
+  <p>Cómo cambia el paso 3 en los otros regímenes:</p>
+  <ul>
+    <li><strong>RESICO Persona Física:</strong> multiplica lo cobrado en el año por la tasa de la tabla. Lo que falta pagar es esa cantidad menos tus pagos mensuales y las retenciones de 1.25% que te hicieron personas morales.</li>
+    <li><strong>RESICO Persona Moral:</strong> 30% de la utilidad por flujo del año, menos los pagos provisionales.</li>
+    <li><strong>Persona moral, régimen general:</strong> 30% del resultado fiscal, con los ingresos facturados aunque no se hayan cobrado, menos los pagos provisionales que hiciste con el coeficiente de utilidad. Si este año tu margen subió, la diferencia puede ser importante.</li>
+  </ul>
 
   <h2 id="tarifa">La tarifa anual del ISR 2026</h2>
   <p>Para el ejercicio 2026 la tarifa se actualizó por inflación: es la que publicó el SAT en el Anexo 8 de la Resolución Miscelánea Fiscal 2026 (DOF, 28 de diciembre de 2025), para los artículos 97 y 152 de la Ley del ISR. Es la que se usa en la declaración anual que presentarás en abril de 2027.</p>
@@ -240,7 +272,7 @@
   </ul>
 
   <h2 id="bajar">Lo que todavía puedes hacer antes del 31 de diciembre</h2>
-  <p>Con la provisión calculada ya sabes cuánto pesa cada peso deducible. En el renglón de Ana, cada $1,000 de deducción le ahorran $300 de ISR. Eso permite decidir con números:</p>
+  <p>Con la provisión calculada ya sabes cuánto pesa cada peso deducible. En el renglón de Ana, cada $1,000 de deducción le ahorran $300 de ISR; en persona moral, también $300, por la tasa de 30%. En RESICO Persona Física, en cambio, ningún gasto reduce el ISR. Eso permite decidir con números:</p>
   <ul>
     <li><strong>Paga antes del 31 los gastos que de todas formas ibas a pagar,</strong> con transferencia o tarjeta y con su CFDI emitido en 2026.</li>
     <li><strong>Reúne tus deducciones personales</strong> y considera una aportación voluntaria al retiro: en el ejemplo, los $40,000 de deducciones personales valen $12,000 en la anual.</li>
@@ -260,7 +292,7 @@
   <p>La provisión de diciembre funciona mejor si no es la primera del año. La forma más simple de llegar a 2027 sin sorpresas:</p>
   <ol>
     <li><strong>Abre una cuenta solo para impuestos.</strong> Cada vez que cobres, pasa ahí un porcentaje.</li>
-    <li><strong>Calcula tu porcentaje con tus números.</strong> En el ejemplo, el ISR del año antes de deducciones personales fue de $194,833, el 13.4% de lo que Ana cobró. Si su margen se mantiene, apartar 13.4% de cada cobro, menos el ISR que su cliente ya le haya retenido, más el IVA neto del mes, cubre sus pagos.</li>
+    <li><strong>Calcula tu porcentaje con tus números.</strong> En el ejemplo, el ISR del año antes de deducciones personales fue de $194,833, el 13.4% de lo que Ana cobró. Si su margen se mantiene, apartar 13.4% de cada cobro, menos el ISR que su cliente ya le haya retenido, más el IVA neto del mes, cubre sus pagos. En RESICO Persona Física el porcentaje es tu tasa de la tabla; en persona moral, 30% de la utilidad del mes.</li>
     <li><strong>Ajusta cada mes con la utilidad real,</strong> no con lo que entra al banco: comisiones, devoluciones y retenciones cambian el número.</li>
   </ol>
   <figure class="ux-figure">
@@ -311,7 +343,7 @@
     <strong>Verifica la vigencia:</strong> las cifras de este artículo corresponden al ejercicio 2026: tarifa anual del Anexo 8 de la Resolución Miscelánea Fiscal 2026 y límites de RESICO vigentes en 2026. El ejemplo es ilustrativo y no incluye pérdidas de ejercicios anteriores, inversiones, PTU ni otros ingresos. Antes de apartar o pagar, confirma tu caso con nosotros: la misma utilidad puede dar resultados distintos según tu régimen y tus otros ingresos.
   </div>
 
-  <p class="article-source-note">Fundamento: Ley del Impuesto sobre la Renta, artículos 9 (tasa de 30% de personas morales), 14 (pagos provisionales con coeficiente de utilidad), 27, fracciones III y XVIII (pagos mayores a $2,000 con medios electrónicos y fecha de expedición del CFDI en el ejercicio de la deducción), 76, fracción V (anual de personas morales en los tres meses siguientes al cierre), 106 (pagos provisionales de Actividad Empresarial y Profesional y retención de 10% por personas morales), 113-E, 113-F, 113-I y 113-J (RESICO Persona Física: pagos mensuales, tabla anual, causas de salida y retención de 1.25%), 150 (anual de personas físicas en abril), 151 (deducciones personales), 152 (tarifa anual) y 211 y 212 (RESICO Persona Moral: pagos provisionales y cálculo anual); Ley del IVA, artículos 1-A (retención de IVA) y 5-D (pagos mensuales definitivos); Reglamento de la Ley del IVA, artículo 3 (retención de dos terceras partes); Código Fiscal de la Federación, artículos 12 (vencimiento en día inhábil) y 21 (actualización y recargos); Ley Federal del Trabajo, artículo 122 (plazo de pago de la PTU); Resolución Miscelánea Fiscal 2026, Anexo 8 (tarifas 2026, DOF, 28 de diciembre de 2025) y regla 3.13.7; Decreto de reforma a la Ley del ISR (DOF, 13 de noviembre de 2026; tope de RESICO para 2027).</p>
+  <p class="article-source-note">Fundamento: Ley del Impuesto sobre la Renta, artículos 9 (tasa de 30% de personas morales), 14 (pagos provisionales con coeficiente de utilidad), 17 (momento de acumulación de ingresos en régimen general), 27, fracciones III, VIII y XVIII (pagos mayores a $2,000 con medios electrónicos, deducción de pagos a personas físicas al pagarse y fecha de expedición del CFDI en el ejercicio de la deducción), 76, fracción V (anual de personas morales en los tres meses siguientes al cierre), 106 (pagos provisionales de Actividad Empresarial y Profesional y retención de 10% por personas morales), 113-A y 113-B (plataformas tecnológicas y opción de pago definitivo), 113-E, 113-F, 113-I y 113-J (RESICO Persona Física: pagos mensuales, tabla anual, causas de salida y retención de 1.25%), 140 (retención de 10% sobre dividendos), 150 (anual de personas físicas en abril), 151 (deducciones personales), 152 (tarifa anual) y 211 y 212 (RESICO Persona Moral: pagos provisionales y cálculo anual); Ley del IVA, artículos 1-A (retención de IVA) y 5-D (pagos mensuales definitivos); Reglamento de la Ley del IVA, artículo 3 (retención de dos terceras partes); Código Fiscal de la Federación, artículos 12 (vencimiento en día inhábil) y 21 (actualización y recargos); Ley de Ingresos de la Federación 2026, artículo 25, fracción VI (tasa de retención de 2.5% en plataformas); Ley Federal del Trabajo, artículo 122 (plazo de pago de la PTU); Resolución Miscelánea Fiscal 2026, Anexo 8 (tarifas 2026, DOF, 28 de diciembre de 2025) y regla 3.13.7; Decreto de reforma a la Ley del ISR (DOF, 13 de noviembre de 2026; tope de RESICO para 2027).</p>
 </article>
 
 <section id="contacto" class="cta-final">
