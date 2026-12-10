@@ -86,6 +86,19 @@ body::after{content:"";position:fixed;right:max(8px,env(safe-area-inset-right,0p
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .panel h2,.sec h2{font-family:var(--f-d);font-weight:700;font-size:1.1rem;margin:0;color:var(--fg)}
 fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+#more{display:flex;flex-direction:column;gap:10px}
+#more[hidden]{display:none}
+.more-k{font-size:13px;color:var(--muted);margin:2px 0 0}
+details.opt{border:1px solid var(--line);border-radius:8px;background:var(--bg,transparent)}
+details.opt>summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;padding:12px 40px 12px 14px;font-weight:600;font-size:14px;position:relative}
+details.opt>summary::-webkit-details-marker{display:none}
+details.opt>summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;line-height:1;color:var(--muted)}
+details.opt[open]>summary::after{content:"\2212"}
+details.opt>summary small{font-weight:400;color:var(--muted);font-size:12px}
+details.opt>summary:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:8px}
+details.opt>fieldset{padding:0 14px 14px}
+details.opt legend.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){#more:not([hidden]){animation:mIn .35s ease-out}@keyframes mIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}}
 legend{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0;margin-bottom:6px}
 label.f{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
 .inp{display:flex;align-items:center;gap:6px}
@@ -175,7 +188,7 @@ svg text{font-family:var(--f-m);font-size:11px;fill:var(--muted)}
 <div class="wrap">
 <div class="grid" id="isr">
   <form class="panel" id="f">
-    <div class="verdict start" id="start"><span class="k">Empieza aquí</span><h3>Captura tus ventas y tu margen</h3><ol><li>Escribe tus ventas cobradas al mes (con IVA) y tu margen de utilidad.</li><li>Si también recibes sueldo o tienes deducciones personales, agrégalos: cambian por completo el resultado de Actividad Empresarial.</li><li>Si vendes por plataformas, márcalo abajo.</li></ol></div>
+    <div class="verdict start" id="start"><span class="k">Empieza aquí</span><h3>Captura tus ventas y tu margen</h3><ol><li>Escribe tus ventas cobradas al mes (con IVA) y tu margen de utilidad. Con eso ya ves el comparativo.</li><li>Después se abren bloques opcionales: sueldo y deducciones personales (cambian por completo el resultado de Actividad Empresarial), plataformas, dividendos y honorarios.</li></ol></div>
     <h2>ISR 2026 · Tus supuestos</h2>
     <p class="hint">Comparativo orientativo con parámetros 2026. El módulo de IVA simula 2027 por separado. Puedes incluir los costos de contabilidad de tus propias cotizaciones.</p>
     <noscript><p>Activa JavaScript para obtener el comparativo de ISR.</p></noscript>
@@ -188,7 +201,10 @@ svg text{font-family:var(--f-m);font-size:11px;fill:var(--muted)}
         <span class="inp"><input type="number" id="margen" value="" placeholder="Ej. 20" min="-50" max="90" step="0.01" required><span class="unit">%</span></span></label>
       <p class="hint">Utilidad = ventas sin IVA menos costo de mercancía, publicidad, comisiones y gastos. En e-commerce suele estar entre 10% y 30%.</p>
     </fieldset>
-    <fieldset><legend>Tus otros ingresos (año)</legend>
+    <div id="more" hidden>
+    <p class="more-k"><b>Afina tu resultado</b> (opcional). Abre solo lo que aplique a tu caso.</p>
+    <details class="opt"><summary>Tus otros ingresos (año)<small>Sueldo, intereses o deducciones personales</small></summary>
+    <fieldset><legend class="sr">Tus otros ingresos (año)</legend>
       <label class="f" for="sueldo">Sueldo anual bruto
         <span class="inp"><input type="number" id="sueldo" value="" placeholder="0" min="0" max="999999999" step="0.01"><span class="unit">MXN</span></span></label>
       <label class="f" for="otros">Intereses y otros ingresos acumulables
@@ -198,19 +214,25 @@ svg text{font-family:var(--f-m);font-size:11px;fill:var(--muted)}
       <p class="hint">Gastos médicos y dentales, intereses reales de tu crédito hipotecario, primas de gastos médicos y aportaciones voluntarias al retiro, con CFDI y pagados por medios electrónicos. Aplicamos el tope general: el menor entre 5 UMA anuales ($213,973.20) y 15% de tus ingresos.</p>
       <label class="chk" for="socio"><input type="checkbox" id="socio"><span>Soy socio o accionista de una sociedad (acciones directas de una empresa). Esto bloquea RESICO Persona Física.</span></label>
     </fieldset>
-    <fieldset><legend>Plataformas digitales</legend>
+    </details>
+    <details class="opt"><summary>Plataformas digitales<small>Si vendes por Mercado Libre, Amazon, Uber…</small></summary>
+    <fieldset><legend class="sr">Plataformas digitales</legend>
       <label class="chk" for="plat"><input type="checkbox" id="plat"><span>Vendo o presto servicios a través de plataformas (Mercado Libre, Amazon, Airbnb, Uber, Rappi…).</span></label>
       <label class="f" for="platact">Actividad en la plataforma
         <select id="platact" disabled><option value="2.5">Venta de bienes y otros servicios · 2.5%</option><option value="2.1">Transporte de pasajeros o entrega de bienes · 2.1%</option><option value="4">Hospedaje · 4%</option></select></label>
       <p class="hint">La retención es tu pago definitivo solo si tus ingresos del año anterior no pasaron de $300,000 y, además de los de plataformas, solo tienes sueldo o intereses. Usamos tus ingresos de este año como referencia.</p>
     </fieldset>
-    <fieldset><legend>Persona moral (RESICO o régimen general)</legend>
+    </details>
+    <details class="opt"><summary>Persona moral (RESICO o régimen general)<small>Cuánto retiras como dividendo</small></summary>
+    <fieldset><legend class="sr">Persona moral (RESICO o régimen general)</legend>
       <label class="f" for="retiro">% de la utilidad que retiras como dividendo
         <span class="inp"><input type="number" id="retiro" value="100" min="0" max="100" step="5"><span class="unit">%</span></span></label>
       <label class="f" for="divtasa">Retención sobre dividendos
         <span class="inp"><input type="number" id="divtasa" value="10" min="0" max="40" step="1"><span class="unit">%</span></span></label>
     </fieldset>
-    <fieldset><legend>Honorarios contables al mes</legend>
+    </details>
+    <details class="opt"><summary>Honorarios contables al mes<small>Para comparar el costo total</small></summary>
+    <fieldset><legend class="sr">Honorarios contables al mes</legend>
       <label class="f" for="h1">RESICO Persona Física
         <span class="inp"><input type="number" id="h1" inputmode="decimal" placeholder="Opcional" min="0" max="999999999" step="0.01"><span class="unit">MXN</span></span></label>
       <label class="f" for="h2">Actividad Empresarial (PFAE)
@@ -223,6 +245,8 @@ svg text{font-family:var(--f-m);font-size:11px;fill:var(--muted)}
         <span class="inp"><input type="number" id="h4" inputmode="decimal" placeholder="Opcional" min="0" max="999999999" step="0.01"><span class="unit">MXN</span></span></label>
       <p class="hint">Captura tus importes mensuales. Si dejas un campo vacío, el comparativo calcula ese régimen sin costos contables.</p>
     </fieldset>
+    </details>
+    </div>
     <p id="isr-error" class="calc-validation" role="status"></p>
     <a class="calc-action" href="#resultado-isr">Ver resultado de ISR</a>
   </form>
@@ -296,7 +320,7 @@ function calc(p,margen){
   var isrBruto=Math.max(0,tarifa(base0+Math.max(0,util)).t-t0.t), isr2=Math.max(0,t1.t-t0.t), dp2=isrBruto-isr2, h2=p.h[1]*12;
   o.pae={k:'pae',grupo:'PF',nombre:'Actividad Empresarial (PFAE)',elig:true,why:'',base:util,baseTxt:'Utilidad fiscal (se suma a tu sueldo)',tasa:util>0?isrBruto/util:0,marg:tarifa(base0+Math.max(0,util)).r,isr:isrBruto,dp:dp2,div:0,hon:h2,disp:'Inmediato, sin impuesto extra'};
   // Plataformas con retención definitiva
-  var why5=ing>TOPE_PLAT?'Tus ingresos superan el tope de $300,000 al año':(!p.plat?'Solo aplica si vendes a través de plataformas: marca la casilla en Tus supuestos':'');
+  var why5=ing>TOPE_PLAT?'Tus ingresos superan el tope de $300,000 al año':(!p.plat?'Solo aplica si vendes a través de plataformas: marca la casilla en el bloque Plataformas digitales':'');
   var el5=p.plat&&ing<=TOPE_PLAT, isr5=ing*p.platTasa, h5=p.h[4]*12;
   o.plat={k:'plat',grupo:'PF',nombre:'Plataformas (retención definitiva)',elig:el5,why:why5,base:ing,baseTxt:'Ingresos por plataformas sin IVA',tasa:p.platTasa,isr:isr5,dp:dSueldo,div:0,hon:h5,disp:'Inmediato, sin impuesto extra'};
   // Personas morales: 30% de la utilidad; dividendos con retención adicional.
@@ -335,6 +359,7 @@ function render(){
   var field=invalid.find(function(input){return !input.validity.valueMissing;});
   showIsrError(field);
   $('platact').disabled=!$('plat').checked;
+  if($('more').hidden && $('ventas').value!=='' && $('margen').value!=='' && $('ventas').validity.valid && $('margen').validity.valid && Number($('ventas').value)>0) $('more').hidden=false;
   var p=read();
   if(invalid.length || p.ventas<=0){
     announce(field?'Corrige los datos para calcular.':'');
