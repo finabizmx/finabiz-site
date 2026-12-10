@@ -108,6 +108,14 @@ input[type=number]:focus-visible,input[type=checkbox]:focus-visible,summary:focu
 .verdict .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--good);font-weight:600}
 .verdict h2{font-family:var(--f-d);font-weight:700;font-size:clamp(1.4rem,3.4vw,2rem);margin:0;line-height:1.1}
 .verdict ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.verdict.start{padding:14px 16px;gap:8px}
+.verdict.start h3{font-family:var(--f-d);font-weight:700;font-size:1.15rem;margin:0;line-height:1.2}
+.verdict.start ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ph{border:1px dashed var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;color:var(--muted)}
+.ph p{margin:0;font-size:14px}
+.ph .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:13px}
+.ph .bar{height:8px;border-radius:4px;background:var(--line);flex:0 0 auto}
+@media(max-width:860px){.ph{display:none}}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
 .cards .grp{grid-column:1/-1;margin:6px 0 -4px;font-family:var(--f-d);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -167,6 +175,7 @@ svg text{font-family:var(--f-m);font-size:11px;fill:var(--muted)}
 <div class="wrap">
 <div class="grid" id="isr">
   <form class="panel" id="f">
+    <div class="verdict start" id="start"><span class="k">Empieza aquí</span><h3>Captura tus ventas y tu margen</h3><ol><li>Escribe tus ventas cobradas al mes (con IVA) y tu margen de utilidad.</li><li>Si también recibes sueldo o tienes deducciones personales, agrégalos: cambian por completo el resultado de Actividad Empresarial.</li><li>Si vendes por plataformas, márcalo abajo.</li></ol></div>
     <h2>ISR 2026 · Tus supuestos</h2>
     <p class="hint">Comparativo orientativo con parámetros 2026. El módulo de IVA simula 2027 por separado. Puedes incluir los costos de contabilidad de tus propias cotizaciones.</p>
     <noscript><p>Activa JavaScript para obtener el comparativo de ISR.</p></noscript>
@@ -328,7 +337,7 @@ function render(){
   var p=read();
   if(invalid.length || p.ventas<=0){
     announce(field?'Corrige los datos para calcular.':'');
-    $('verdict').innerHTML='<div class="verdict"><span class="k">Empieza aquí</span><h2>Captura tus ventas y tu margen</h2><ul><li>Escribe tus ventas cobradas al mes (con IVA) y tu margen de utilidad.</li><li>Si también recibes sueldo o tienes deducciones personales, agrégalos: cambian por completo el resultado de Actividad Empresarial.</li></ul></div>';
+    $('verdict').innerHTML='<div class="ph" aria-hidden="true"><p><b>Aquí aparecerá tu comparativo.</b> Con tus ventas y tu margen calculamos el ISR de cada régimen y te decimos cuál cuesta menos.</p>'+['RESICO Persona Física','Actividad Empresarial','Plataformas digitales','RESICO Persona Moral','Persona moral, régimen general'].map(function(n,i){return '<div class="row"><span>'+n+'</span><span class="bar" style="width:'+[90,140,60,120,120][i]+'px"></span></div>'}).join('')+'</div>';
     $('alerts').innerHTML='';$('cards').innerHTML='';$('chartsec').hidden=true;
     return;
   }
