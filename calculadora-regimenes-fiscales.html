@@ -193,7 +193,7 @@ svg text{font-family:var(--f-m);font-size:11px;fill:var(--muted)}
       <label class="chk" for="plat"><input type="checkbox" id="plat"><span>Vendo o presto servicios a través de plataformas (Mercado Libre, Amazon, Airbnb, Uber, Rappi…).</span></label>
       <label class="f" for="platact">Actividad en la plataforma
         <select id="platact" disabled><option value="2.5">Venta de bienes y otros servicios · 2.5%</option><option value="2.1">Transporte de pasajeros o entrega de bienes · 2.1%</option><option value="4">Hospedaje · 4%</option></select></label>
-      <p class="hint">La retención es tu pago definitivo solo si tus ingresos del año anterior no pasaron de $300,000 y no tienes otros ingresos además de sueldo o intereses. Usamos tus ingresos de este año como referencia.</p>
+      <p class="hint">La retención es tu pago definitivo solo si tus ingresos del año anterior no pasaron de $300,000 y, además de los de plataformas, solo tienes sueldo o intereses. Usamos tus ingresos de este año como referencia.</p>
     </fieldset>
     <fieldset><legend>Persona moral (RESICO o régimen general)</legend>
       <label class="f" for="retiro">% de la utilidad que retiras como dividendo
@@ -278,25 +278,26 @@ function calc(p,margen){
   o.ded=ded;
   // RESICO PF
   var tr=tasaResico(m), isr1=ing*tr, h1=p.h[0]*12;
-  var el1=!p.socio&&ing<=3500000, why1=p.socio?'Eres socio o accionista de una sociedad':(ing>3500000?'Tus ingresos superan $3.5 millones al año':'');
+  var totPF=ing+p.sueldo+p.otros, el1=!p.socio&&totPF<=3500000, why1=p.socio?'Eres socio o accionista de una sociedad':(totPF>3500000?(ing>3500000?'Tus ingresos superan el tope de $3.5 millones al año (en 2027 sube a $5 millones)':'Tus ingresos totales, sumando sueldo e intereses, superan el tope de $3.5 millones al año'):'');
+  o.totPF=totPF;
   o.pf={k:'pf',grupo:'PF',nombre:'RESICO Persona Física',elig:el1,why:why1,base:ing,baseTxt:'Ingresos cobrados sin IVA',tasa:tr,isr:isr1,dp:dSueldo,div:0,hon:h1,disp:'Inmediato, sin impuesto extra'};
   // PFAE (incremental sobre sueldo + otros, con deducciones personales contra todo)
   var t1=tarifa(Math.max(0,base0+Math.max(0,util)-ded));
   var isrBruto=Math.max(0,tarifa(base0+Math.max(0,util)).t-t0.t), isr2=Math.max(0,t1.t-t0.t), dp2=isrBruto-isr2, h2=p.h[1]*12;
   o.pae={k:'pae',grupo:'PF',nombre:'Actividad Empresarial (PFAE)',elig:true,why:'',base:util,baseTxt:'Utilidad fiscal (se suma a tu sueldo)',tasa:util>0?isrBruto/util:0,marg:tarifa(base0+Math.max(0,util)).r,isr:isrBruto,dp:dp2,div:0,hon:h2,disp:'Inmediato, sin impuesto extra'};
   // Plataformas con retención definitiva
-  var why5=!p.plat?'No vendes a través de plataformas':(ing>TOPE_PLAT?'Tus ingresos superan $300,000 al año':(p.otros>0?'Tienes otros ingresos acumulables además de sueldo':(p.socio?'':'')));
-  var el5=p.plat&&ing<=TOPE_PLAT&&p.otros<=0, isr5=ing*p.platTasa, h5=p.h[4]*12;
-  o.plat={k:'plat',grupo:'PF',nombre:'Plataformas (retención definitiva)',elig:el5,why:why5,base:ing,baseTxt:'Ingresos por plataformas sin IVA',tasa:p.platTasa,isr:isr5,dp:dSueldo,div:0,hon:h5,disp:'Inmediato, sin impuesto extra',oculto:!p.plat};
+  var why5=ing>TOPE_PLAT?'Tus ingresos superan el tope de $300,000 al año':(!p.plat?'Solo aplica si vendes a través de plataformas: marca la casilla en Tus supuestos':'');
+  var el5=p.plat&&ing<=TOPE_PLAT, isr5=ing*p.platTasa, h5=p.h[4]*12;
+  o.plat={k:'plat',grupo:'PF',nombre:'Plataformas (retención definitiva)',elig:el5,why:why5,base:ing,baseTxt:'Ingresos por plataformas sin IVA',tasa:p.platTasa,isr:isr5,dp:dSueldo,div:0,hon:h5,disp:'Inmediato, sin impuesto extra'};
   // Personas morales: 30% de la utilidad; dividendos con retención adicional.
   var isrPM=Math.max(0,util)*0.30, divs=Math.max(0,util-isrPM)*p.retiro, dt=divs*p.divtasa;
   var el3=ing<=35000000, h3=p.h[2]*12, h4=p.h[3]*12;
-  o.pm={k:'pm',grupo:'PM',nombre:'RESICO Persona Moral',elig:el3,why:el3?'':'Tus ingresos superan $35 millones al año',base:util,baseTxt:'Utilidad por flujo: cobrado menos pagado',tasa:0.30,isr:isrPM,dp:dSueldo,div:dt,hon:h3,disp:'Solo por dividendo o préstamo documentado',divs:divs};
+  o.pm={k:'pm',grupo:'PM',nombre:'RESICO Persona Moral',elig:el3,why:el3?'':'Tus ingresos superan el tope de $35 millones al año (en 2027 sube a $50 millones)',base:util,baseTxt:'Utilidad por flujo: cobrado menos pagado',tasa:0.30,isr:isrPM,dp:dSueldo,div:dt,hon:h3,disp:'Solo por dividendo o préstamo documentado',divs:divs};
   o.pmg={k:'pmg',grupo:'PM',nombre:'Persona moral, régimen general',elig:true,why:'',base:util,baseTxt:'Resultado fiscal: ingresos al facturar, gastos al devengarse',tasa:0.30,isr:isrPM,dp:dSueldo,div:dt,hon:h4,disp:'Solo por dividendo o préstamo documentado',divs:divs};
   [o.pf,o.pae,o.plat,o.pm,o.pmg].forEach(function(x){x.total=x.isr-x.dp+x.div+x.hon;x.resta=util-x.isr+x.dp-x.div-x.hon;});
   return o;
 }
-function regsOf(r){return [r.pf,r.pae,r.plat,r.pm,r.pmg].filter(function(x){return !x.oculto;});}
+function regsOf(r){return [r.pf,r.pae,r.plat,r.pm,r.pmg];}
 var lastStatus='';
 function announce(text){
   if(text!==lastStatus){$('isr-status').textContent=text;lastStatus=text;}
@@ -357,9 +358,11 @@ function render(){
   if(best) $('verdict').innerHTML='<div class="verdict"><span class="k">Régimen más barato con tus números</span><h2>'+best.nombre+'</h2><ul>'+why.map(function(w){return '<li>'+w+'</li>'}).join('')+'</ul><p class="note" style="color:var(--fg)">Costo anual estimado: <b>'+fmt(best.total)+'</b> entre impuestos y honorarios ('+(r.util>0?pct(best.total/r.util,0)+' de tu utilidad':'sin utilidad')+').</p></div>';
   else $('verdict').innerHTML='';
   var al=[];
-  if(p.socio) al.push('<b>RESICO Persona Física no está disponible</b> si eres socio o accionista de una sociedad. Si solo tienes acciones en bolsa, vender antes de actualizar tus actividades es la postura conservadora. Cetes y fondos de deuda no te excluyen.');
-  if(r.ing>2450000&&r.ing<=3500000) al.push('<b>Vas cerca del tope de RESICO PF.</b> Tus ingresos del año ('+fmt(r.ing)+') son '+pct(r.ing/3500000,0)+' del límite de $3.5 millones. Planea el cambio de régimen antes de rebasarlo.');
-  if(p.plat&&!r.plat.elig) al.push('<b>La retención de plataformas no puede ser tu pago definitivo:</b> '+r.plat.why.toLowerCase()+'. Las retenciones se vuelven pagos a cuenta y acumulas esos ingresos en Actividad Empresarial o RESICO.');
+  var bloq=regs.filter(function(x){return !x.elig&&!(x.k==='plat'&&!p.plat&&r.ing<=TOPE_PLAT)});
+  if(bloq.length) al.push('<b>Regímenes restringidos con tus datos</b> (no se consideran al elegir el más barato):<ul style="margin:6px 0 0;padding-left:18px">'+bloq.map(function(x){return '<li><b>'+x.nombre+':</b> '+x.why.charAt(0).toLowerCase()+x.why.slice(1)+'.</li>'}).join('')+'</ul>');
+  if(p.socio) al.push('<b>Por qué RESICO Persona Física no está disponible:</b> no puede usarlo quien es socio o accionista de una sociedad. Si solo tienes acciones en bolsa, vender antes de actualizar tus actividades es la postura conservadora. Cetes y fondos de deuda no te excluyen.');
+  if(r.totPF>2450000&&r.totPF<=3500000) al.push('<b>Vas cerca del tope de RESICO PF.</b> Tus ingresos del año ('+fmt(r.totPF)+') son '+pct(r.totPF/3500000,0)+' del límite de $3.5 millones. Planea el cambio de régimen antes de rebasarlo.');
+  if(p.plat&&!r.plat.elig) al.push('<b>La retención de plataformas no puede ser tu pago definitivo:</b> las retenciones se vuelven pagos a cuenta y acumulas esos ingresos en Actividad Empresarial o RESICO.');
   if(r.util<0) al.push('<b>Con margen negativo,</b> RESICO PF y las plataformas siguen cobrando ISR sobre tus ingresos aunque pierdas. PFAE y la persona moral no pagan ISR sobre pérdidas.');
   if(p.sueldo>0&&r.pae.marg>=.30) al.push('<b>Tu sueldo ya te coloca en el tramo de '+pct(r.pae.marg,0)+'</b> de ISR. Por eso sumar utilidad de un negocio en PFAE es caro.');
   if(p.dedper>r.ded+0.5) al.push('<b>Tus deducciones personales rebasan el tope.</b> Usamos '+fmt(r.ded)+': el menor entre 5 UMA anuales ($213,973.20) y 15% de tus ingresos.');
