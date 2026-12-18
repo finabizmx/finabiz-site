@@ -164,7 +164,13 @@
   </url>
   <url>
     <loc>https://finabiz.mx/blog-cierre-de-ano-fiscal.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://finabiz.mx/blog-provision-de-impuestos-declaracion-anual.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
