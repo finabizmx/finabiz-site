@@ -44,7 +44,7 @@ function load({
   const sessionStorage = { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) };
   const persistent = new Map(consent ? [[consentKey, consent]] : []);
   const localStorage = { getItem: key => persistent.get(key), setItem: (key, value) => persistent.set(key, value) };
-  runInNewContext(script, { window, document, sessionStorage, localStorage, location: new URL(url), URL, URLSearchParams, Event, navigator: { globalPrivacyControl: gpc } });
+  runInNewContext(script, { window, document, sessionStorage, localStorage, location: new URL(url), URL, URLSearchParams, Event, setTimeout, clearTimeout, navigator: { globalPrivacyControl: gpc } });
   return { window, requests, storage, persistent, cookies, panel, preferences, choices, attribution: { ...window.finabizAnalytics.attribution } };
 }
 
@@ -95,6 +95,21 @@ test('privacy opt-out and previews avoid a tag request or a session-storage writ
     assert.deepEqual(attribution, {});
     window.finabizAnalytics.track('click_whatsapp', 'engagement');
   }
+});
+
+test('only the consenting homepage can reuse a GA4 session, and honors withdrawal during lookup', async () => {
+  for (const options of [{ consent: null }, { gpc: true }, { canonical: 'https://finabiz.mx/agenda.html' }]) {
+    assert.equal(await load(options).window.finabizAnalytics.bookingSession(), null);
+  }
+  const { window, persistent } = load();
+  window.gtag = (command, property, field, done) => done({ client_id: '123456.1234567890', session_id: 1234567890 }[field]);
+  assert.deepEqual({ ...await window.finabizAnalytics.bookingSession() }, {
+    client_id: '123456.1234567890',
+    session_id: '1234567890',
+  });
+  const pending = window.finabizAnalytics.bookingSession();
+  persistent.set(consentKey, 'denied');
+  assert.equal(await pending, null);
 });
 
 test('unknown paths in the 404 template are not exposed', () => {

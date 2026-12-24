@@ -1,0 +1,11 @@
+{
+  "name": "finabiz-booking-conversion",
+  "main": "./booking-conversion.mjs",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": { "GA4_MODE": "validate" },
+  "durable_objects": { "bindings": [{ "name": "BOOKING_SIGNALS", "class_name": "BookingSignals" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BookingSignals"] }]
+}

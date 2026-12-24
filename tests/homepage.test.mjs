@@ -31,7 +31,7 @@ function eventTarget(properties = {}) {
 const booking = readFileSync(new URL('../assets/booking.js', import.meta.url), 'utf8');
 const nextTurn = () => new Promise(resolve => setImmediate(resolve));
 
-function setup(typeform, supportsDialog = true) {
+function setup(typeform, supportsDialog = true, { conversion = false, path = '/', bookingSession } = {}) {
   const overlay = eventTarget({
     open: false,
     showModal: supportsDialog ? function () { this.open = true; } : undefined,
@@ -56,18 +56,24 @@ function setup(typeform, supportsDialog = true) {
   };
   const hits = [];
   const requests = [];
-  const window = eventTarget({ tf: typeform, finabizAnalytics: { attribution: { utm_source: 'qa' }, track: (...args) => hits.push(args) } });
+  const conversions = [];
+  const window = eventTarget({ tf: typeform, finabizAnalytics: { attribution: { utm_source: 'qa' }, track: (...args) => hits.push(args), bookingSession } });
   const elements = { tfOverlay: overlay, tfOverlayClose: closeButton, tfOverlayWidget: host, tfOverlayStatus: status };
   const document = {
     body,
+    currentScript: { dataset: { bookingConversion: String(conversion) } },
     head: { append: element => requests.push(element) },
     getElementById: id => elements[id],
     querySelectorAll: selector => selector.includes('typeform.com') ? [link] : [],
     createElement: () => eventTarget({ remove() {} }),
   };
-  const location = new URL('https://finabiz.mx/?utm_source=qa');
-  runInNewContext(booking, { window, document, history, location, URL, URLSearchParams, setTimeout: () => 1, clearTimeout() {}, requestAnimationFrame: fn => fn() });
-  return { overlay, closeButton, link, status, history, window, body, hits, requests, focus };
+  const location = new URL(path + '?utm_source=qa', 'https://finabiz.mx');
+  const fetch = async (url, request) => { conversions.push([url, JSON.parse(request.body)]); };
+  runInNewContext(booking, {
+    window, document, history, location, URL, URLSearchParams, fetch,
+    setTimeout: () => 1, clearTimeout() {}, requestAnimationFrame: fn => fn(),
+  });
+  return { overlay, closeButton, link, status, history, window, body, hits, requests, conversions, focus };
 }
 
 test('form dismissal restores focus to the trigger after navigation history settles', () => {
@@ -168,6 +174,28 @@ test('booking separates click, start and submit without forwarding response iden
   options.onSubmit(response);
   assert.deepEqual(hits.map(([name]) => name), ['click_agendar_llamada', 'formulario_iniciado', 'formulario_completado']);
   assert.doesNotMatch(JSON.stringify(hits), /private-response|llamada_agendada/);
+});
+
+test('the homepage sends a response reference only when enabled and consented', async () => {
+  const session = { client_id: '123456.1234567890', session_id: '1234567890' };
+  const response = { formId: 'ykt2ayIi', responseId: 'test-response-123456789012345678' };
+  for (const variant of [
+    { conversion: true, bookingSession: async () => session, expected: 1 },
+    { conversion: true, bookingSession: async () => null, expected: 0 },
+    { conversion: true, path: '/agenda.html', bookingSession: async () => session, expected: 0 },
+    { conversion: false, bookingSession: async () => session, expected: 0 },
+  ]) {
+    let options;
+    const { link, conversions } = setup({ createWidget(id, config) { options = config; } }, true, variant);
+    link.emit('click');
+    await nextTurn();
+    await options.onSubmit(response);
+    await options.onSubmit(response);
+    assert.equal(conversions.length, variant.expected);
+    if (variant.expected) assert.deepEqual(conversions[0], ['/api/booking-conversion/browser', {
+      ...session, response_id: response.responseId, analytics_granted: true,
+    }]);
+  }
 });
 
 test('withdrawing analytics strips optional attribution from both contact paths', async () => {

@@ -88,6 +88,12 @@
   let tag;
   window.finabizAnalytics = {
     get attribution() { return attribution; },
+    async bookingSession() {
+      if (!bookingConsent()) return null;
+      const [clientId, sessionId] = await Promise.all([readGaField('client_id'), readGaField('session_id')]);
+      if (!bookingConsent() || !/^\d{1,20}\.\d{1,20}$/.test(clientId) || !/^\d{10}$/.test(sessionId)) return null;
+      return { client_id: clientId, session_id: String(sessionId) };
+    },
     track(name, category, location) {
       if (consent !== 'granted' || !trackedEvents.has(name) || typeof window.gtag !== 'function') return false;
       const place = ctaLocations.has(location) ? { cta_location: location } : {};
@@ -96,6 +102,23 @@
     },
   };
   if (exclude) return;
+
+  function bookingConsent() {
+    if (exclude || !tag || pagePath !== '/' || consent !== 'granted' || window[gaDisabled]
+        || navigator.globalPrivacyControl === true || typeof window.gtag !== 'function') return false;
+    try { return localStorage.getItem(consentKey) !== 'denied'; }
+    catch { return true; }
+  }
+
+  function readGaField(field) {
+    return new Promise(resolve => {
+      const timeout = setTimeout(() => resolve(null), 1500);
+      window.gtag('get', property, field, value => {
+        clearTimeout(timeout);
+        resolve(value);
+      });
+    });
+  }
 
   function enableAnalytics() {
     attribution = readAttribution();
