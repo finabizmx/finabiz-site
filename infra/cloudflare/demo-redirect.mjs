@@ -3,6 +3,9 @@ export default {
     if (new URL(request.url).pathname !== '/') {
       return new Response('Página no encontrada', { status: 404 });
     }
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+    }
 
     let destination;
     try {
@@ -18,6 +21,6 @@ export default {
       return new Response('Reenvío no configurado', { status: 503 });
     }
 
-    return Response.redirect(destination.href, 302);
+    return new Response(null, { status: 302, headers: { Location: destination.href, 'Cache-Control': 'no-store' } });
   },
 };
