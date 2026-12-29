@@ -5,7 +5,7 @@ const rate = (base, percentage) => Math.round(base * percentage / 100);
 
 export function compareIva({
   regime, at16, at0, exempt, domesticCredit, importCredit, importPaid,
-  priorImports, withheld, specialOperations = false, frontier = false,
+  priorImports, withheld, specialOperations = false,
 }) {
   if (!['fisica', 'moral', 'otro', 'sin-confirmar'].includes(regime)) {
     throw new RangeError('Selecciona el régimen para este escenario.');
@@ -16,8 +16,7 @@ export function compareIva({
     throw new RangeError('Captura importes entre $0 y $999,999,999 MXN.');
   }
 
-  // Estímulo de la región fronteriza: crédito de 50% de la tasa, se traslada 8% en lugar de 16%.
-  const transferred = rate(asCents(at16), frontier ? 8 : 16);
+  const transferred = rate(asCents(at16), 16);
   const retention = asCents(withheld);
   if (retention > transferred) {
     throw new RangeError('Revisa el IVA retenido. En esta simulación debe corresponder al IVA trasladado del mismo mes.');
@@ -36,11 +35,10 @@ export function compareIva({
     generalBalance: Math.max(0, -general),
     option: null,
     reason: '',
-    frontier: Boolean(frontier),
   };
 
   if (specialOperations) {
-    return { ...result, generalDue: null, generalBalance: null, generalNet: null, reason: 'Las operaciones con otros estímulos, tasas distintas de 16%, 8% fronterizo o 0%, o IVA definitivo de plataformas requieren un cálculo separado.' };
+    return { ...result, generalDue: null, generalBalance: null, generalNet: null, reason: 'Las operaciones con estímulos, tasas distintas de 16% o 0%, o IVA definitivo de plataformas requieren un cálculo separado.' };
   }
 
   const limit = importLimits[regime];
@@ -67,8 +65,6 @@ export function compareIva({
       netSavings: generalNet - optionNet,
       breakEvenCredit: Math.max(0, transferred - optionNet),
       includesZeroRate: asCents(at0) > 0,
-      // La LIF 2027 no aclara si el 7% se combina con el estímulo fronterizo; falta la regla del SAT.
-      frontierUnconfirmed: Boolean(frontier),
     },
   };
 }
@@ -87,9 +83,6 @@ function mount(form) {
   const fmt = cents => money.format(cents / 100);
   const render = (field, cents) => set(`[data-iva="${field}"]`, cents === null || cents === undefined ? '—' : fmt(cents));
   const at16 = form.elements.at16;
-  const frontier = form.elements.frontier;
-  const at16Label = at16.closest('label').querySelector('.lbl');
-  const at16Text = at16Label.textContent;
   const credit = form.elements.domesticCredit;
   const withheld = form.elements.withheld;
   const gastos = $('#gastos');
@@ -129,8 +122,7 @@ function mount(form) {
   const syncRetention = () => {
     if (!retentionRate) return;
     const base = Number(at16.value) || 0;
-    const factor = frontier?.checked ? 0.5 : 1;
-    withheld.value = base ? (Math.round(base * retentionRate * factor * 100) / 100).toString() : '';
+    withheld.value = base ? (Math.round(base * retentionRate * 100) / 100).toString() : '';
   };
 
   const calculate = (submitted = false) => {
@@ -154,7 +146,6 @@ function mount(form) {
         domesticCredit: numeric('domesticCredit'), importCredit: numeric('importCredit'),
         importPaid: numeric('importPaid'), priorImports: numeric('priorImports'),
         withheld: numeric('withheld'), specialOperations: data.has('specialOperations'),
-        frontier: data.has('frontier'),
       });
     } catch (error) {
       return showEmpty('Revisa este dato', error.message);
@@ -219,7 +210,6 @@ function mount(form) {
     const notes = [];
     if (calc.generalBalance > 0) notes.push(`En la mecánica general tendrías ${fmt(calc.generalBalance)} a favor; con la opción se pierde.`);
     if (option.excessWithholding) notes.push(`Te retienen ${fmt(option.excessWithholding)} más que el 7%, y ese excedente no se recupera.`);
-    if (option.frontierUnconfirmed) notes.push('Con estímulo fronterizo: la ley no aclara si puedes combinarlo con el 7%. Confírmalo cuando el SAT publique sus reglas para 2027.');
     if (option.includesZeroRate) notes.push('Incluimos tus cobros a tasa 0% en la base del 7% (lectura literal de la ley).');
     status.textContent = notes.join(' ');
     announce(message + ' este mes.');
@@ -246,14 +236,6 @@ function mount(form) {
     credit.value = value ? (Math.round(value * 16) / 100).toString() : '';
   });
   at16.addEventListener('input', syncRetention);
-  frontier?.addEventListener('change', () => {
-    at16Label.textContent = frontier.checked ? 'Ventas con estímulo fronterizo (IVA al 8%), antes de sumar el IVA' : at16Text;
-    chips.forEach(chip => {
-      const base = Number(chip.dataset.ret);
-      if (base) chip.textContent = `Estimar al ${(base * (frontier.checked ? 50 : 100)).toFixed(2).replace(/\.?0+$/, '')}%`;
-    });
-    syncRetention();
-  });
   withheld.addEventListener('input', () => {
     retentionRate = 0;
     chips.forEach(chip => chip.setAttribute('aria-pressed', String(chip.dataset.ret === '0' && !withheld.value)));
