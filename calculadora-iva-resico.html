@@ -108,6 +108,7 @@
             <span class="field"><span class="cur" aria-hidden="true">$</span><input type="number" name="at16" min="0" max="999999999" step="0.01" inputmode="decimal" placeholder="Ej. 10000" aria-describedby="at16-help"></span>
           </label>
           <p id="at16-help" class="tiny">Si cobraste $11,600 con IVA del 16%, escribe $10,000. Captura todos los importes en pesos mexicanos.</p>
+          <label class="chk"><input type="checkbox" name="frontier"> Vendo en la región fronteriza con el estímulo de IVA (traslado 8%)</label>
         </fieldset>
 
         <fieldset class="iva-step">
@@ -155,7 +156,7 @@
             <label class="money"><span class="lbl">De ese IVA, la parte acreditable</span><span class="field"><span class="cur" aria-hidden="true">$</span><input type="number" name="importCredit" min="0" max="999999999" step="0.01" inputmode="decimal" placeholder="0"></span></label>
             <label class="money"><span class="lbl">Importaciones del año hasta el mes anterior</span><span class="field"><span class="cur" aria-hidden="true">$</span><input type="number" name="priorImports" min="0" max="999999999" step="0.01" inputmode="decimal" placeholder="0"></span></label>
           </div>
-          <label class="chk"><input type="checkbox" name="specialOperations"> Tengo estímulo fronterizo, IVA definitivo de plataformas u otro tratamiento especial</label>
+          <label class="chk"><input type="checkbox" name="specialOperations"> Tengo IVA definitivo de plataformas u otro tratamiento especial</label>
         </details>
         <button class="calc-submit" type="submit">Ver comparación</button>
         <noscript><p class="tiny">Activa JavaScript para usar la calculadora.</p></noscript>
