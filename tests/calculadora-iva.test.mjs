@@ -70,3 +70,18 @@ test('compares the real IVA cost, including the general balance lost under the o
   assert.equal(platformRetention.option.optionNet, 800_000);
   assert.equal(platformRetention.option.netSavings, 800_000);
 });
+
+test('frontier mode transfers 8% and flags the unconfirmed combination with the 7% option', () => {
+  const result = compare({ frontier: true, domesticCredit: 3_000 });
+  assert.equal(result.transferred, 800_000);
+  assert.equal(result.generalDue, 500_000);
+  assert.equal(result.option.optionTax, 700_000);
+  assert.equal(result.option.netSavings, -200_000);
+  assert.equal(result.option.frontierUnconfirmed, true);
+  const withheld = compare({ frontier: true, withheld: 4_000 });
+  assert.equal(withheld.generalDue, 400_000);
+  assert.equal(withheld.option.optionDue, 300_000);
+  assert.throws(() => compare({ frontier: true, withheld: 8_000.01 }), RangeError);
+  assert.equal(compare({}).option.frontierUnconfirmed, false);
+  assert.equal(compare({ regime: 'otro', frontier: true }).generalNet, 800_000);
+});
