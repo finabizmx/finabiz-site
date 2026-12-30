@@ -67,7 +67,7 @@ export function compareIva({
       netSavings: generalNet - optionNet,
       breakEvenCredit: Math.max(0, transferred - optionNet),
       includesZeroRate: asCents(at0) > 0,
-      // La LIF 2027 no aclara si el 7% se combina con el estímulo fronterizo; falta la regla del SAT.
+      // Ni la LIF 2027 ni la RMF 2027 (DOF 29-12-2026) aclaran si el 7% se combina con el estímulo fronterizo.
       frontierUnconfirmed: Boolean(frontier),
     },
   };
@@ -219,7 +219,7 @@ function mount(form) {
     const notes = [];
     if (calc.generalBalance > 0) notes.push(`En la mecánica general tendrías ${fmt(calc.generalBalance)} a favor; con la opción se pierde.`);
     if (option.excessWithholding) notes.push(`Te retienen ${fmt(option.excessWithholding)} más que el 7%, y ese excedente no se recupera.`);
-    if (option.frontierUnconfirmed) notes.push('Con estímulo fronterizo: la ley no aclara si puedes combinarlo con el 7%. Confírmalo cuando el SAT publique sus reglas para 2027.');
+    if (option.frontierUnconfirmed) notes.push('Con estímulo fronterizo: ni la ley ni las reglas del SAT para 2027 aclaran si puedes combinarlo con el 7%. Confírmalo antes de optar.');
     if (option.includesZeroRate) notes.push('Incluimos tus cobros a tasa 0% en la base del 7% (lectura literal de la ley).');
     status.textContent = notes.join(' ');
     announce(message + ' este mes.');
